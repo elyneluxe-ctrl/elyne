@@ -18,6 +18,7 @@ export interface ProductVariant {
   availableForSale: boolean;
   quantityAvailable?: number | null;
   selectedOptions?: SelectedOption[];
+  image?: ProductImage;
 }
 
 export interface ProductImage {
@@ -547,12 +548,100 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     }));
   }
 
-  // Fallback routing by collection handle
-  if (collectionHandle === "kids-thobes" || collectionHandle === "boys") {
-    return MOCK_KIDS_PRODUCTS;
+  // If "men" collection doesn't exist in Shopify, fetch all live products
+  if (collectionHandle === "men") {
+    const allProductsQuery = `
+      query GetAllProducts {
+        products(first: 24) {
+          edges {
+            node {
+              id
+              handle
+              title
+              description
+              availableForSale
+              priceRange {
+                minVariantPrice {
+                  amount
+                  currencyCode
+                }
+              }
+              images(first: 2) {
+                edges {
+                  node {
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+              variants(first: 12) {
+                edges {
+                  node {
+                    id
+                    title
+                    availableForSale
+                    price {
+                      amount
+                      currencyCode
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
+    const allData = await shopifyFetch<{
+      products: {
+        edges: Array<{
+          node: {
+            id: string;
+            handle: string;
+            title: string;
+            description: string;
+            availableForSale: boolean;
+            priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
+            images: { edges: Array<{ node: ProductImage }> };
+            variants: { edges: Array<{ node: { id: string; title: string; availableForSale: boolean; price: { amount: string; currencyCode: string } } }> };
+          };
+        }>;
+      };
+    }>({ query: allProductsQuery });
+
+    if (allData?.products?.edges?.length) {
+      return allData.products.edges.map(({ node }) => ({
+        id: node.id,
+        handle: node.handle,
+        title: node.title,
+        description: node.description,
+        availableForSale: node.availableForSale,
+        price: {
+          amount: Math.round(parseFloat(node.priceRange.minVariantPrice.amount)).toString(),
+          currencyCode: node.priceRange.minVariantPrice.currencyCode || "AED"
+        },
+        featuredImage: node.images.edges[0]?.node || {
+          url: "/images/product-classic-white.webp",
+          altText: node.title
+        },
+        images: node.images.edges.map(img => img.node),
+        variants: node.variants.edges.map(v => ({
+          id: v.node.id,
+          title: v.node.title,
+          availableForSale: v.node.availableForSale,
+          price: {
+            amount: Math.round(parseFloat(v.node.price.amount)).toString(),
+            currencyCode: v.node.price.currencyCode || "AED"
+          }
+        })),
+        availableSizes: node.variants.edges.map(v => v.node.title.replace("Size ", ""))
+      }));
+    }
   }
 
-  return MOCK_PRODUCTS;
+  return [];
 }
 
 /**
@@ -600,10 +689,15 @@ export async function getProductByHandle(handle: string): Promise<Product | null
               id
               title
               availableForSale
-              quantityAvailable
               selectedOptions {
                 name
                 value
+              }
+              image {
+                url
+                altText
+                width
+                height
               }
               price {
                 amount
@@ -653,6 +747,7 @@ export async function getProductByHandle(handle: string): Promise<Product | null
               name: string;
               value: string;
             }>;
+            image?: ProductImage;
             quantityAvailable?: number | null;
             price: {
               amount: string;
@@ -698,6 +793,7 @@ export async function getProductByHandle(handle: string): Promise<Product | null
         availableForSale: v.node.availableForSale,
         quantityAvailable: v.node.quantityAvailable,
         selectedOptions: v.node.selectedOptions,
+        image: v.node.image,
         price: {
           amount: Math.round(parseFloat(v.node.price.amount)).toString(),
           currencyCode: v.node.price.currencyCode || "AED"
@@ -709,17 +805,16 @@ export async function getProductByHandle(handle: string): Promise<Product | null
     };
   }
 
-  // Fallback to local mock products
-  const allMocks = [...MOCK_PRODUCTS, ...MOCK_KIDS_PRODUCTS];
-  const found = allMocks.find(p => p.handle === handle);
-  return found || allMocks[0] || null;
+  return null;
 }
 
 /**
  * Fetch Best Seller products dynamically from Shopify
  */
 export async function getBestSellerProducts(): Promise<Product[]> {
-  return getCollectionProducts("best-sellers");
+  const bestSellers = await getCollectionProducts("best-sellers");
+  if (bestSellers.length > 0) return bestSellers;
+  return getCollectionProducts("men");
 }
 
 /**

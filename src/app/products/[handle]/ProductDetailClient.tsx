@@ -56,6 +56,7 @@ export default function ProductDetailClient({
   );
   const [quantity, setQuantity] = useState<number>(1);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
+  const [variantImageOverride, setVariantImageOverride] = useState<{ url: string; altText?: string } | null>(null);
   const [addedAnimation, setAddedAnimation] = useState(false);
   const [isBuyingNow, setIsBuyingNow] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState<string | null>("fabric");
@@ -63,30 +64,26 @@ export default function ProductDetailClient({
   useEffect(() => {
     async function loadProduct() {
       if (!handle) return;
-      if (!product) {
-        setLoading(true);
-      }
       try {
-        const prod = await getProductByHandle(handle);
-        if (prod) {
-          setProduct(prod);
-
-          // Initialize selected options dynamically from product.options or variants
-          const initialOptions: Record<string, string> = {};
-          if (prod.options && prod.options.length > 0) {
-            prod.options.forEach((opt) => {
-              if (opt.values && opt.values.length > 0) {
-                initialOptions[opt.name] = opt.values[0];
-              }
-            });
+        if (!initialProduct) {
+          setLoading(true);
+          const prod = await getProductByHandle(handle);
+          if (prod) {
+            setProduct(prod);
+            const initialOptions: Record<string, string> = {};
+            if (prod.options && prod.options.length > 0) {
+              prod.options.forEach((opt) => {
+                if (opt.values && opt.values.length > 0) {
+                  initialOptions[opt.name] = opt.values[0];
+                }
+              });
+            }
+            if (prod.availableSizes && prod.availableSizes.length > 0) {
+              setSelectedSize(prod.availableSizes[0]);
+              initialOptions["Size"] = prod.availableSizes[0];
+            }
+            setSelectedOptions(initialOptions);
           }
-
-          if (prod.availableSizes && prod.availableSizes.length > 0) {
-            setSelectedSize(prod.availableSizes[0]);
-            initialOptions["Size"] = prod.availableSizes[0];
-          }
-
-          setSelectedOptions(initialOptions);
         }
         const bestSellers = await getBestSellerProducts();
         setRelatedProducts(bestSellers.filter((p) => p.handle !== handle).slice(0, 4));
@@ -127,6 +124,59 @@ export default function ProductDetailClient({
 
     return product.variants[0];
   }, [product, selectedOptions, selectedSize]);
+
+  useEffect(() => {
+    if (!product?.images?.length) return;
+
+    const colorOptionKey = Object.keys(selectedOptions).find((k) =>
+      ["color", "colour"].includes(k.toLowerCase())
+    );
+    const selectedColor = colorOptionKey ? selectedOptions[colorOptionKey]?.toLowerCase() : "";
+
+    // 1. Find image from currentVariant, or any variant sharing the same selected color
+    const variantWithImage =
+      (currentVariant?.image?.url ? currentVariant : null) ||
+      (selectedColor
+        ? product.variants.find(
+            (v) =>
+              v.image?.url &&
+              v.selectedOptions?.some(
+                (o) =>
+                  ["color", "colour"].includes(o.name.toLowerCase()) &&
+                  o.value.toLowerCase() === selectedColor
+              )
+          )
+        : null);
+
+    if (variantWithImage?.image?.url) {
+      const variantBaseUrl = variantWithImage.image.url.split("?")[0];
+      const matchIndex = product.images.findIndex(
+        (img) => img.url.split("?")[0] === variantBaseUrl
+      );
+      if (matchIndex !== -1) {
+        setVariantImageOverride(null);
+        setActiveImageIndex(matchIndex);
+        return;
+      }
+      // If variant image isn't in the first 10 gallery images, display it directly
+      setVariantImageOverride(variantWithImage.image);
+      return;
+    }
+
+    setVariantImageOverride(null);
+
+    // 2. Fallback: match by selected color name in image altText or URL
+    if (selectedColor) {
+      const colorMatchIndex = product.images.findIndex(
+        (img) =>
+          (img.altText && img.altText.toLowerCase().includes(selectedColor)) ||
+          img.url.toLowerCase().includes(selectedColor)
+      );
+      if (colorMatchIndex !== -1) {
+        setActiveImageIndex(colorMatchIndex);
+      }
+    }
+  }, [currentVariant, product, selectedOptions]);
 
   if (loading) {
     return (
@@ -170,7 +220,7 @@ export default function ProductDetailClient({
 
   const isWishlisted = wishlist.includes(product.id);
   const images = product.images && product.images.length > 0 ? product.images : [product.featuredImage];
-  const activeImage = images[activeImageIndex] || product.featuredImage;
+  const activeImage = variantImageOverride || images[activeImageIndex] || product.featuredImage;
 
   const displayPrice = currentVariant ? currentVariant.price : product.price;
   const isAvailableForSale = currentVariant ? currentVariant.availableForSale : product.availableForSale;

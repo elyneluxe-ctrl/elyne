@@ -171,11 +171,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (items.length === 0) return;
 
     try {
-      // 1. Map items to Shopify line items format
-      const lines = items.map((item) => ({
-        merchandiseId: item.variant.id,
-        quantity: item.quantity
-      }));
+      // 1. Map items to Shopify line items format (only valid Shopify GIDs)
+      const lines = items
+        .filter((item) => item.variant.id.startsWith("gid://"))
+        .map((item) => ({
+          merchandiseId: item.variant.id,
+          quantity: item.quantity
+        }));
+
+      if (lines.length === 0) {
+        const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || "elyneluxe.myshopify.com";
+        window.location.href = `https://${storeDomain}/cart`;
+        return;
+      }
 
       // 2. Call Shopify Storefront API to generate real checkout URL
       const cart = await createShopifyCart(lines);

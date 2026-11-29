@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
-import { MOCK_PRODUCTS, Product } from "@/lib/shopify";
+import { Product } from "@/lib/shopify";
 import { ArabianGeometricWatermark } from "@/components/ArabianGeometricMotif";
 import { Heart, Eye, ShoppingBag, ChevronRight, SlidersHorizontal, Check } from "lucide-react";
 import { motion } from "framer-motion";
@@ -99,7 +99,7 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
     heroImage: "/images/product-forest-green.webp"
   },
   "modern-thobes": {
-    titleEn: "CONTEMPORARY THOBES",
+    titleEn: "MODERN THOBES",
     titleAr: "الكنادير العصرية",
     descEn: "Modern architectural lines and lightweight weaves engineered for dynamic city life in the Gulf.",
     descAr: "خطوط هندسية عصرية وأقمشة خفيفة مصممة لنمط الحياة المتجدد في الخليج العربي.",
@@ -149,24 +149,8 @@ export default function CollectionClient({
   };
 
   const allProducts: Product[] = useMemo(() => {
-    // If Shopify returned real live products for this collection, use them directly!
-    if (initialProducts && initialProducts.length > 0) {
-      return initialProducts;
-    }
-
-    if (handle === "boys" || handle === "kids-thobes") {
-      const boysList = MOCK_PRODUCTS.filter((p) => p.category === "boys" || p.category === "kids");
-      return boysList.length > 0 ? boysList : MOCK_PRODUCTS;
-    }
-    if (handle === "premium" || handle === "premium-thobes") {
-      const premList = MOCK_PRODUCTS.filter((p) => p.category === "premium");
-      return premList.length > 0 ? premList : MOCK_PRODUCTS;
-    }
-    if (handle === "best-sellers") {
-      return MOCK_PRODUCTS.filter((p) => p.category === "bestsellers" || p.category === "men");
-    }
-    return MOCK_PRODUCTS;
-  }, [handle, initialProducts]);
+    return initialProducts || [];
+  }, [initialProducts]);
 
   const sortedProducts = useMemo(() => {
     const list = [...allProducts];
@@ -259,6 +243,24 @@ export default function CollectionClient({
         </div>
 
         {/* Products Grid */}
+        {sortedProducts.length === 0 ? (
+          <div className="py-20 text-center border border-[#E5DFD4] bg-white/60 px-6">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#1F2A24] font-medium mb-3">
+              {isRtl ? "لا توجد منتجات متوفرة حالياً في هذه التشكيلة" : "NO CREATIONS CURRENTLY AVAILABLE IN THIS COLLECTION"}
+            </p>
+            <p className="text-xs text-[#5A605C] max-w-md mx-auto mb-6">
+              {isRtl
+                ? "يتم تفصيل قطع حصرية جديدة في الأتيليه. تصفح تشكيلاتنا الأخرى."
+                : "New bespoke pieces are being tailored in our atelier. Explore our other available collections."}
+            </p>
+            <Link
+              href="/"
+              className="inline-block px-8 py-3 bg-[#1F2A24] text-[#F9F5EF] text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#B99A65] hover:text-[#1F2A24] transition-colors"
+            >
+              {isRtl ? "العودة للرئيسية" : "RETURN TO ATELIER"}
+            </Link>
+          </div>
+        ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {sortedProducts.map((prod) => {
             const isWish = wishlist.includes(prod.id);
@@ -271,9 +273,9 @@ export default function CollectionClient({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ duration: 0.5 }}
-                onClick={() => router.push(`/products/${prod.handle}`)}
-                className="group flex flex-col cursor-pointer bg-white border border-[#EBE5D8] hover:border-[#B99A65]/60 hover:shadow-md transition-all duration-300"
+                className="group flex flex-col bg-white border border-[#EBE5D8] hover:border-[#B99A65]/60 hover:shadow-md transition-all duration-300"
               >
+                <Link href={`/products/${prod.handle}`} prefetch={true} className="flex flex-col flex-1 cursor-pointer">
                 {/* Visual Image */}
                 <div className="relative aspect-[3/4] w-full bg-[#EFE9DF] overflow-hidden">
                   <Image
@@ -287,6 +289,7 @@ export default function CollectionClient({
                   {/* Wishlist Button */}
                   <button
                     onClick={(e) => {
+                      e.preventDefault();
                       e.stopPropagation();
                       toggleWishlist(prod.id);
                     }}
@@ -306,6 +309,7 @@ export default function CollectionClient({
                   <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex gap-2 z-10">
                     <button
                       onClick={(e) => {
+                        e.preventDefault();
                         e.stopPropagation();
                         setQuickViewProduct(prod);
                       }}
@@ -315,7 +319,10 @@ export default function CollectionClient({
                       <span>{t.bestSellers.quickView}</span>
                     </button>
                     <button
-                      onClick={(e) => handleQuickAdd(prod, e)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleQuickAdd(prod, e);
+                      }}
                       className="p-2 bg-[#1F2A24] text-white hover:bg-[#B99A65] hover:text-[#1F2A24] transition-colors shadow-md"
                       aria-label="Add to cart"
                     >
@@ -344,10 +351,12 @@ export default function CollectionClient({
                     </span>
                   </div>
                 </div>
+                </Link>
               </motion.div>
             );
           })}
         </div>
+        )}
       </section>
 
       {/* Footer */}
