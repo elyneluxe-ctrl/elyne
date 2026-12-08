@@ -64,7 +64,7 @@ export default function ProductQuickView() {
                   src={quickViewProduct.featuredImage.url}
                   alt={quickViewProduct.title}
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-top"
                 />
               </div>
 

@@ -525,12 +525,17 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
         amount: Math.round(parseFloat(node.priceRange.minVariantPrice.amount)).toString(),
         currencyCode: node.priceRange.minVariantPrice.currencyCode || "AED"
       },
-      featuredImage: {
-        url: node.images.edges[0]?.node.url || "/images/product-classic-white.webp",
-        altText: node.images.edges[0]?.node.altText || node.title,
-        width: node.images.edges[0]?.node.width || 600,
-        height: node.images.edges[0]?.node.height || 750
-      },
+      featuredImage: (() => {
+        const img =
+          (node.title.toLowerCase().includes("double") && node.images.edges[1]?.node) ||
+          node.images.edges[0]?.node;
+        return {
+          url: img?.url || "/images/product-classic-white.webp",
+          altText: img?.altText || node.title,
+          width: img?.width || 600,
+          height: img?.height || 750
+        };
+      })(),
       images: node.images.edges.map(img => ({
         url: img.node.url,
         altText: img.node.altText
@@ -622,10 +627,12 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
           amount: Math.round(parseFloat(node.priceRange.minVariantPrice.amount)).toString(),
           currencyCode: node.priceRange.minVariantPrice.currencyCode || "AED"
         },
-        featuredImage: node.images.edges[0]?.node || {
-          url: "/images/product-classic-white.webp",
-          altText: node.title
-        },
+        featuredImage:
+          (node.title.toLowerCase().includes("double") && node.images.edges[1]?.node) ||
+          node.images.edges[0]?.node || {
+            url: "/images/product-classic-white.webp",
+            altText: node.title
+          },
         images: node.images.edges.map(img => img.node),
         variants: node.variants.edges.map(v => ({
           id: v.node.id,

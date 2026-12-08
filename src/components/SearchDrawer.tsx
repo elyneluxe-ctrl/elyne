@@ -132,7 +132,7 @@ export default function SearchDrawer() {
                               src={product.featuredImage.url}
                               alt={product.title}
                               fill
-                              className="object-cover object-center"
+                              className="object-cover object-top"
                             />
                           </div>
                           <div className="flex flex-col justify-center">

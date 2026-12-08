@@ -91,7 +91,7 @@ export default function CartDrawer() {
                         src={item.product.featuredImage.url}
                         alt={item.product.title}
                         fill
-                        className="object-cover object-center"
+                        className="object-cover object-top"
                       />
                     </div>
 

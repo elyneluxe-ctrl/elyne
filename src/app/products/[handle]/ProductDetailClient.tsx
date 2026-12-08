@@ -328,7 +328,7 @@ export default function ProductDetailClient({
                       src={img.url}
                       alt={img.altText || product.title}
                       fill
-                      className="object-cover object-center"
+                      className="object-cover object-top"
                     />
                     <span className="absolute bottom-1 left-1 bg-black/60 text-white text-[8px] font-medium px-1 rounded-xs">
                       0{i + 1}
@@ -346,7 +346,7 @@ export default function ProductDetailClient({
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover object-center transform group-hover:scale-102 transition-transform duration-700 ease-out"
+                className="object-cover object-top transform group-hover:scale-102 transition-transform duration-700 ease-out"
               />
 
               {/* Prev / Next Chevrons on Main Image */}
@@ -703,7 +703,7 @@ export default function ProductDetailClient({
                       alt={img.altText || product.title}
                       fill
                       sizes="(max-width: 640px) 50vw, 25vw"
-                      className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute top-2 left-2 bg-black/60 text-white text-[9px] px-2 py-0.5 tracking-wider uppercase font-medium">
                       {isRtl ? `زاوية 0${i + 1}` : `ANGLE 0${i + 1}`}
@@ -750,7 +750,7 @@ export default function ProductDetailClient({
                       alt={relProduct.featuredImage.altText || relProduct.title}
                       fill
                       sizes="(max-width: 640px) 50vw, 25vw"
-                      className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                   </div>
                   <h3 className="text-[11px] sm:text-xs font-semibold tracking-[0.08em] uppercase text-[#1F2A24] group-hover:text-[#B99A65] transition-colors truncate">

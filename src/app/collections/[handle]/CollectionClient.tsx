@@ -283,7 +283,7 @@ export default function CollectionClient({
                     alt={prod.featuredImage.altText || prod.title}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
 
                   {/* Wishlist Button */}
