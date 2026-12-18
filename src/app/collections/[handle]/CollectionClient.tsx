@@ -112,6 +112,13 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
     descAr: "خاتم تسبيح ذكي بتشطيبات معدنية فاخرة مع اهتزاز لمسي هادئ وشاشة رقمية واضحة.",
     heroImage: "/images/thasbih-ring.webp"
   },
+  "headscarf": {
+    titleEn: "HEADSCARF",
+    titleAr: "الغترة والشماغ الفاخر",
+    descEn: "Traditional and contemporary woven headscarves crafted for distinguished everyday and occasion wear.",
+    descAr: "غتر وشماغات فاخرة منسوجة بعناية لتكمل أناقتك اليومية وفي المناسبات.",
+    heroImage: "/images/campaign-banner-hq.jpg"
+  },
   "best-sellers": {
     titleEn: "BEST SELLERS",
     titleAr: "الأكثر طلباً وتفضيلاً",

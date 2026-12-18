@@ -339,14 +339,15 @@ export default function ProductDetailClient({
             )}
 
             {/* Main Primary Image Display */}
-            <div className="relative flex-1 aspect-[3/4] bg-[#EFE9DF] overflow-hidden group">
+            <div className="relative flex-1 bg-[#EFE9DF] overflow-hidden group self-start">
               <Image
                 src={activeImage.url}
                 alt={activeImage.altText || product.title}
-                fill
+                width={1000}
+                height={1200}
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover object-top transform group-hover:scale-102 transition-transform duration-700 ease-out"
+                className="w-full h-auto object-contain transform group-hover:scale-102 transition-transform duration-700 ease-out"
               />
 
               {/* Prev / Next Chevrons on Main Image */}

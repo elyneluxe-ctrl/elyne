@@ -26,7 +26,8 @@ export default function CollectionsMegaMenu({ onClose }: CollectionsMegaMenuProp
   const col2 = {
     title: isRtl ? "الملحقات والإكسسوارات" : "ACCESSORIES",
     links: [
-      { name: t.megaMenu.thasbihRing, href: "/collections/thasbih-ring" }
+      { name: t.megaMenu.thasbihRing, href: "/collections/thasbih-ring" },
+      { name: isRtl ? "غترة وشماغ" : "Headscarf", href: "/collections/headscarf" }
     ]
   };
 
@@ -40,7 +41,7 @@ export default function CollectionsMegaMenu({ onClose }: CollectionsMegaMenuProp
       onMouseLeave={onClose}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
           {/* Column 1: SIGNATURE COLLECTIONS */}
           <div className="flex flex-col space-y-5">
             <h4 className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#1F2A24]/60 border-b border-[#D6CEBE]/60 pb-3">
@@ -79,31 +80,6 @@ export default function CollectionsMegaMenu({ onClose }: CollectionsMegaMenuProp
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Column 3: FEATURED EDITORIAL */}
-          <div className="flex flex-col space-y-4">
-            <h4 className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#1F2A24]/60 border-b border-[#D6CEBE]/60 pb-3">
-              {isRtl ? "إصدار مميز" : "FEATURED"}
-            </h4>
-            <Link
-              href="/collections/premium-thobes"
-              onClick={onClose}
-              className="group block relative aspect-[4/3] bg-[#E5DFD4] overflow-hidden"
-            >
-              <Image
-                src="/images/product-premium-white.webp"
-                alt="Featured ELYNE LUXE Kandura"
-                fill
-                className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4">
-                <span className="text-white text-[11px] font-medium tracking-[0.2em] uppercase group-hover:text-[#C2A676] transition-colors flex items-center space-x-1.5 rtl:space-x-reverse">
-                  <span>{isRtl ? "استكشف التشكيلة" : "EXPLORE THE COLLECTION"}</span>
-                  <ArrowIcon className="w-3 h-3" />
-                </span>
-              </div>
-            </Link>
           </div>
         </div>
       </div>
