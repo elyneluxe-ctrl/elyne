@@ -22,6 +22,13 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://elyneluxe.ae"),
+  alternates: {
+    canonical: "/"
+  },
+  robots: {
+    index: true,
+    follow: true
+  },
   title: "ELYNE LUXE | Heritage Meets Modern Elegance | Premium Emirati Thobes",
   description:
     "Discover ELYNE LUXE - A Signature of Elegance. Luxury Emirati Thobes for Men & Boys crafted with traditional tailoring, Japanese fabrics, and contemporary sophistication.",
