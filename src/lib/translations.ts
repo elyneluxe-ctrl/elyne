@@ -206,7 +206,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
       thasbihRing: "Thasbih Ring",
       viewAll: "VIEW ALL",
       featuredPiece: "FEATURED ATELIER PIECE",
-      handTailoredEmirati: "Hand-tailored in Dubai with pure Toyobo Japanese fabric"
+      handTailoredEmirati: "Hand-tailored in Dubai with pure Toyobo Zibda fabric"
     },
     hero: {
       brandName: "ELYNE LUXE",
@@ -271,7 +271,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
           desc: "Ultra-fine seam density engineered for clean, invisible lines and durability."
         },
         fabric: {
-          title: "JAPANESE TOYOBO",
+          title: "Zibda TOYOBO",
           desc: "Silky-smooth, breathable cotton blends selected for fluid drape and wrinkle resistance."
         },
         cuff: {
@@ -406,7 +406,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
       thasbihRing: "خاتم التسبيح الذكي",
       viewAll: "عرض كافة التصاميم",
       featuredPiece: "إصدار الأتيليه الحصري",
-      handTailoredEmirati: "خياطة يدوية في دبي باستخدام أرقى أقمشة التويوبو اليابانية"
+      handTailoredEmirati: "خياطة يدوية في دبي باستخدام أرقى أقمشة التويوبو الزبدة"
     },
     hero: {
       brandName: "إيلين لوكس",
@@ -471,7 +471,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
           desc: "كثافة غرز دقيقة للغاية تمنح الحواف مظهراً انسيابياً ومتانة استثنائية."
         },
         fabric: {
-          title: "أقمشة تويوبو اليابانية",
+          title: "أقمشة تويوبو الزبدة",
           desc: "خلطات قطنية حريرية فائقة النعومة ومقاومة للتجعد مع انسيابية ملكية."
         },
         cuff: {

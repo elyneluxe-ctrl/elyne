@@ -620,7 +620,7 @@ export default function ProductDetailClient({
                 </button>
                 {activeAccordion === "fabric" && (
                   <div className="pt-2 text-xs text-[#5A605C] font-light space-y-1.5 leading-relaxed">
-                    <p>• {isRtl ? "أقمشة تويوبو يابانية ممتازة تمنحك برودة وانسيابية مريحة." : "Premium Japanese high-twist spun fabric for breathable comfort."}</p>
+                    <p>• {isRtl ? "أقمشة تويوبو يابانية ممتازة تمنحك برودة وانسيابية مريحة." : "Premium Zibda high-twist spun fabric for breathable comfort."}</p>
                     <p>• {isRtl ? "ياقة إماراتية مقواة بحرفية يدوية وأزرار صدفية أصلية." : "Hand-finished Emirati collar and reinforced button loops."}</p>
                     <p>• {isRtl ? "مقاومة للتجعد ومصممة لأجواء الخليج والمناسبات الرسمية." : "Wrinkle-resistant drape engineered for UAE climate and formal occasions."}</p>
                   </div>
@@ -679,7 +679,7 @@ export default function ProductDetailClient({
               <p className="text-xs sm:text-sm text-[#5A605C] font-light max-w-lg mx-auto mt-2 leading-relaxed">
                 {isRtl
                   ? "انقر على أي زاوية لمعاينتها بالأعلى بدقة فائقة وفحص جودة الطربوش والخياطة اليدوية."
-                  : "Tap any angle below to inspect the master single-needle stitching, hand-braided Tarboosh, and Japanese weave."}
+                  : "Tap any angle below to inspect the master single-needle stitching, hand-braided Tarboosh, and Zibda weave."}
               </p>
             </div>
 

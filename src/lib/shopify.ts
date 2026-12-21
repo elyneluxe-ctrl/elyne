@@ -91,7 +91,7 @@ export const MOCK_PRODUCTS: Product[] = [
     id: "elyne-prod-01",
     handle: "classic-white-kandura",
     title: "Classic White Thobe",
-    description: "Tailored to immaculate standards from crisp breathable Japanese crepe fabric. Features traditional Emirati single-stitch placket and signature understated drape.",
+    description: "Tailored to immaculate standards from crisp breathable Zibda crepe fabric. Features traditional Emirati single-stitch placket and signature understated drape.",
     price: {
       amount: "599",
       currencyCode: "AED"
@@ -105,7 +105,7 @@ export const MOCK_PRODUCTS: Product[] = [
     images: [
       { url: "/images/product-classic-white.webp", altText: "Classic White Thobe - Front Studio View" },
       { url: "/images/story-philosophy-collar-hq.jpg", altText: "Collar & Single-Needle Precision Stitching Detail" },
-      { url: "/images/craft-fabric.webp", altText: "Japanese Toyobo Crepe Textile Weave" },
+      { url: "/images/craft-fabric.webp", altText: "Zibda Toyobo Crepe Textile Weave" },
       { url: "/images/story-hero-model-hq.jpg", altText: "Editorial Campaign Drape & Silhouette" }
     ],
     availableForSale: true,
@@ -156,7 +156,7 @@ export const MOCK_PRODUCTS: Product[] = [
     id: "elyne-prod-03",
     handle: "forest-green-kandura",
     title: "Forest Green Thobe",
-    description: "The signature ELYNE LUXE hue. A deep, distinguished forest green woven from high-twist luxury Japanese yarns with immaculate French seam finishing.",
+    description: "The signature ELYNE LUXE hue. A deep, distinguished forest green woven from high-twist luxury Zibda yarns with immaculate French seam finishing.",
     price: {
       amount: "649",
       currencyCode: "AED"
@@ -188,7 +188,7 @@ export const MOCK_PRODUCTS: Product[] = [
     id: "elyne-prod-04",
     handle: "premium-white-kandura",
     title: "Premium White Thobe",
-    description: "The pinnacle of Emirati bespoke elegance. Ultra-fine Japanese twill weave, subtle hand-pressed cuffs, and mother-of-pearl buttons.",
+    description: "The pinnacle of Emirati bespoke elegance. Ultra-fine Zibda twill weave, subtle hand-pressed cuffs, and mother-of-pearl buttons.",
     price: {
       amount: "699",
       currencyCode: "AED"
@@ -221,7 +221,7 @@ export const MOCK_PRODUCTS: Product[] = [
     id: "elyne-prod-05",
     handle: "royal-imperial-gold-kandura",
     title: "Royal Imperial Kandura",
-    description: "Couture-tier limited edition kandura. Tailored with gold-thread inner collar embroidery, bespoke Japanese silk-cotton blend, and precision hand-crafted Tarboosh.",
+    description: "Couture-tier limited edition kandura. Tailored with gold-thread inner collar embroidery, bespoke Zibda silk-cotton blend, and precision hand-crafted Tarboosh.",
     price: {
       amount: "899",
       currencyCode: "AED"
@@ -257,7 +257,7 @@ export const MOCK_KIDS_PRODUCTS: Product[] = [
     id: "elyne-kids-01",
     handle: "junior-classic-white-kandura",
     title: "Junior Classic White Kandura",
-    description: "Designed for young gentlemen with the same artisanal craftsmanship as our adult bespoke thobes. Breathable Japanese cotton-crepe with reinforced seams for easy movement and lasting elegance.",
+    description: "Designed for young gentlemen with the same artisanal craftsmanship as our adult bespoke thobes. Breathable Zibda cotton-crepe with reinforced seams for easy movement and lasting elegance.",
     price: {
       amount: "399",
       currencyCode: "AED"
@@ -272,7 +272,7 @@ export const MOCK_KIDS_PRODUCTS: Product[] = [
       { url: "/images/kids-classic-white.jpg", altText: "Junior Classic White Kandura - Front Full Portrait" },
       { url: "/images/kids-white-collar-detail.jpg", altText: "Hand-Braided Tarboosh Tassel & Collar Placket" },
       { url: "/images/kids-white-side-lifestyle.jpg", altText: "Architectural Boutique Lifestyle Angle" },
-      { url: "/images/kids-white-fabric-texture.jpg", altText: "Ultra-Soft Japanese Toyobo Weave & Hemming" }
+      { url: "/images/kids-white-fabric-texture.jpg", altText: "Ultra-Soft Zibda Toyobo Weave & Hemming" }
     ],
     availableForSale: true,
     category: "kids",
@@ -340,7 +340,7 @@ export const MOCK_KIDS_PRODUCTS: Product[] = [
     images: [
       { url: "/images/kids-forest-green.jpg", altText: "Junior Forest Green Kandura - Front Full Portrait" },
       { url: "/images/craft-stitching.webp", altText: "French Seam Craftsmanship Detail" },
-      { url: "/images/craft-fabric.webp", altText: "Silky Japanese Breathable Weave" }
+      { url: "/images/craft-fabric.webp", altText: "Silky Zibda Breathable Weave" }
     ],
     availableForSale: true,
     category: "kids",

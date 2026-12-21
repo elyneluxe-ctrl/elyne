@@ -59,8 +59,8 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
   "emirati-thobes": {
     titleEn: "EMIRATI THOBES",
     titleAr: "الكنادير الإماراتية الأصيلة",
-    descEn: "Signature handcrafted silhouettes featuring clean single-needle plackets, authentic Tarboosh details, and Japanese Toyobo textiles.",
-    descAr: "كنادير إماراتية أصيلة مفصلة بحرفية يدوية مع تفاصيل الطربوش التراثي وأرقى أقمشة التويوبو اليابانية.",
+    descEn: "Signature handcrafted silhouettes featuring clean single-needle plackets, authentic Tarboosh details, and Zibda Toyobo textiles.",
+    descAr: "كنادير إماراتية أصيلة مفصلة بحرفية يدوية مع تفاصيل الطربوش التراثي وأرقى أقمشة التويوبو الزبدة.",
     heroImage: "/images/product-classic-white.webp"
   },
   "moroccan-thobes": {
@@ -87,15 +87,15 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
   "premium": {
     titleEn: "PREMIUM COUTURE THOBES",
     titleAr: "كنادير الهوت كوتور الفاخرة",
-    descEn: "Exclusive small-batch couture tailoring utilizing rare Japanese micro-twill and genuine mother-of-pearl buttons.",
-    descAr: "إصدارات خاصة ومحدودة مصنوعة من خيوط المايكروتويول اليابانية النادرة مع أزرار صدفية طبيعية.",
+    descEn: "Exclusive small-batch couture tailoring utilizing rare Zibda micro-twill and genuine mother-of-pearl buttons.",
+    descAr: "إصدارات خاصة ومحدودة مصنوعة من خيوط المايكروتويول الزبدة النادرة مع أزرار صدفية طبيعية.",
     heroImage: "/images/product-premium-white.webp"
   },
   "premium-thobes": {
     titleEn: "PREMIUM COUTURE THOBES",
     titleAr: "كنادير الهوت كوتور الفاخرة",
-    descEn: "Exclusive small-batch tailoring utilizing Japanese micro-twill and genuine mother-of-pearl buttons.",
-    descAr: "إصدارات خاصة ومحدودة مصنوعة من خيوط المايكروتويول اليابانية مع أزرار صدفية طبيعية.",
+    descEn: "Exclusive small-batch tailoring utilizing Zibda micro-twill and genuine mother-of-pearl buttons.",
+    descAr: "إصدارات خاصة ومحدودة مصنوعة من خيوط المايكروتويول الزبدة مع أزرار صدفية طبيعية.",
     heroImage: "/images/product-forest-green.webp"
   },
   "modern-thobes": {

@@ -17,7 +17,7 @@ export default function Craftsmanship() {
     {
       title: isRtl ? "أقمشة يابانية فاخرة" : "PREMIUM TOYOBO FABRIC",
       image: "/images/craft-fabric-hq.jpg",
-      alt: "Close-up of ultra-fine Japanese breathable crepe fabric drape"
+      alt: "Close-up of ultra-fine Zibda breathable crepe fabric drape"
     },
     {
       title: isRtl ? "تشطيب الأكمام" : "CUFF FINISHING",

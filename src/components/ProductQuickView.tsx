@@ -181,7 +181,7 @@ export default function ProductQuickView() {
                   <div className="flex items-center justify-center space-x-4 rtl:space-x-reverse text-[10px] text-[#5A605C] tracking-wider uppercase pt-2">
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3 text-[#B99A65]" />{" "}
-                      {isRtl ? "أقمشة يابانية أصلية 100%" : "100% Authentic Japanese Fabric"}
+                      {isRtl ? "أقمشة يابانية أصلية 100%" : "100% Authentic Zibda Fabric"}
                     </span>
                     <span>•</span>
                     <span>{isRtl ? "توصيل سريع مجاني لكافة الإمارات" : "Complimentary UAE Delivery"}</span>

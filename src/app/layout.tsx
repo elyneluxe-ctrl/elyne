@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   title: "ELYNE LUXE | Heritage Meets Modern Elegance | Premium Emirati Thobes",
   description:
-    "Discover ELYNE LUXE - A Signature of Elegance. Luxury Emirati Thobes for Men & Boys crafted with traditional tailoring, Japanese fabrics, and contemporary sophistication.",
+    "Discover ELYNE LUXE - A Signature of Elegance. Luxury Emirati Thobes for Men & Boys crafted with traditional tailoring, Zibda fabrics, and contemporary sophistication.",
   keywords: [
     "Elyne Luxe",
     "Emirati Thobe",
