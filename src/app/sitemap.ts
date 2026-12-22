@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://elyneluxe.ae";
+const BASE_URL = "https://elyneluxe.com";
 
 const COLLECTION_HANDLES = [
   "emirati-thobes",

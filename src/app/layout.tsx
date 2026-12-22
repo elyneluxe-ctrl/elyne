@@ -21,7 +21,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://elyneluxe.ae"),
+  metadataBase: new URL("https://elyneluxe.com"),
   alternates: {
     canonical: "/"
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ELYNE LUXE | A Signature of Elegance | بصمة الأناقة",
     description: "Heritage meets modern elegance. Premium Thobes for Men & Boys. أصالة تلتقي بالأناقة العصرية.",
-    url: "https://elyneluxe.ae",
+    url: "https://elyneluxe.com",
     siteName: "ELYNE LUXE",
     images: [
       {

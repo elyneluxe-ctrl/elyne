@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://elyneluxe.ae/sitemap.xml",
+    sitemap: "https://elyneluxe.com/sitemap.xml",
   };
 }
 
