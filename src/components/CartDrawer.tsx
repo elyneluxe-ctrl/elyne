@@ -59,11 +59,6 @@ export default function CartDrawer() {
               </button>
             </div>
 
-            {/* Delivery Alert Banner */}
-            <div className="bg-[#1F2A24] text-[#F9F5EF] py-2 px-6 text-[11px] tracking-wider text-center font-light">
-              {t.cart.shippingNote}
-            </div>
-
             {/* Items List */}
             <div className="flex-1 overflow-y-auto p-6 divide-y divide-[#E5DFD4]">
               {items.length === 0 ? (
@@ -153,14 +148,6 @@ export default function CartDrawer() {
                   <span className="text-[#5A605C] uppercase font-light">{t.cart.subtotal}</span>
                   <span className="font-semibold text-sm text-[#1F2A24]">
                     {t.nav.currency} {subtotal}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-xs tracking-wider">
-                  <span className="text-[#5A605C] uppercase font-light">
-                    {isRtl ? "الشحن" : "Shipping"}
-                  </span>
-                  <span className="text-[#B99A65] font-medium uppercase text-[11px]">
-                    {isRtl ? "مجاني" : "Free"}
                   </span>
                 </div>
 
