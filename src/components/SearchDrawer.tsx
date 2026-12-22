@@ -40,7 +40,7 @@ export default function SearchDrawer() {
     setResults(filtered);
   }, [query, allProducts]);
 
-  const quickTerms = t.search.trending || ["Classic White", "Sand Beige", "Forest Green", "Premium Kandura"];
+  const quickTerms = allProducts.slice(0, 4).map((p) => p.title);
 
   return (
     <AnimatePresence>
