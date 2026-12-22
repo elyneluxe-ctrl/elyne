@@ -26,8 +26,7 @@ export default function CollectionsMegaMenu({ onClose }: CollectionsMegaMenuProp
   const col2 = {
     title: isRtl ? "الملحقات والإكسسوارات" : "ACCESSORIES",
     links: [
-      { name: t.megaMenu.thasbihRing, href: "/collections/thasbih-ring" },
-      { name: isRtl ? "غترة وشماغ" : "HEADSCARF", href: "/collections/headscarf" }
+      { name: isRtl ? "غترة وشماغ" : "Headscarf", href: "/collections/headscarf" }
     ]
   };
 

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Search, X, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { MOCK_PRODUCTS, Product } from "@/lib/shopify";
+import { getCollectionProducts, Product } from "@/lib/shopify";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { useRouter } from "next/navigation";
@@ -13,20 +13,32 @@ export default function SearchDrawer() {
   const router = useRouter();
   const { isSearchOpen, closeSearch, t, isRtl } = useCart();
   const [query, setQuery] = useState("");
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [results, setResults] = useState<Product[]>([]);
 
   useEffect(() => {
-    if (!query.trim()) {
+    if (isSearchOpen && allProducts.length === 0) {
+      getCollectionProducts("men").then((prods) => {
+        if (prods && prods.length > 0) {
+          setAllProducts(prods);
+        }
+      });
+    }
+  }, [isSearchOpen, allProducts.length]);
+
+  useEffect(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) {
       setResults([]);
       return;
     }
-    const filtered = MOCK_PRODUCTS.filter(
+    const filtered = allProducts.filter(
       (p) =>
-        p.title.toLowerCase().includes(query.toLowerCase()) ||
-        p.description.toLowerCase().includes(query.toLowerCase())
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
     );
     setResults(filtered);
-  }, [query]);
+  }, [query, allProducts]);
 
   const quickTerms = t.search.trending || ["Classic White", "Sand Beige", "Forest Green", "Premium Kandura"];
 
