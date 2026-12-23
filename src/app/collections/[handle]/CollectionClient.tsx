@@ -105,6 +105,13 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
     descAr: "خطوط هندسية عصرية وأقمشة خفيفة مصممة لنمط الحياة المتجدد في الخليج العربي.",
     heroImage: "/images/product-sand-beige.webp"
   },
+  "japanese-luxury-edition": {
+    titleEn: "JAPANESE LUXURY EDITION",
+    titleAr: "الإصدار الياباني الفاخر",
+    descEn: "Exclusive thobes crafted from fine Japanese textiles with precision tailoring and timeless elegance.",
+    descAr: "كنادير حصرية مصنوعة من أرقى الأقمشة اليابانية بخياطة متقنة وأناقة خالدة.",
+    heroImage: "/images/product-premium-white.webp"
+  },
   "thasbih-ring": {
     titleEn: "LUXURY SMART THASBIH RING",
     titleAr: "خاتم التسبيح الذكي الفاخر",

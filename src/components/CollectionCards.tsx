@@ -24,7 +24,7 @@ export default function CollectionCards() {
       title: t.collections.menTitle,
       description: t.collections.menDesc,
       cta: t.collections.menCta,
-      href: "/collections/emirati-thobes",
+      href: "/collections/men",
       image: "/images/collection-men-luxury.jpg",
       alt: "Luxury Men's Emirati Thobe Collection"
     },

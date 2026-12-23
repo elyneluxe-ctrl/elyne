@@ -14,6 +14,7 @@ const KNOWN_COLLECTIONS = [
   "kids-thobes",
   "premium-thobes",
   "modern-thobes",
+  "japanese-luxury-edition",
   "thasbih-ring",
   "headscarf",
   "men",

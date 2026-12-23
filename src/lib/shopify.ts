@@ -553,6 +553,11 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     }));
   }
 
+  // If "boys" collection doesn't exist in Shopify, fetch "kids-thobes"
+  if (collectionHandle === "boys") {
+    return getCollectionProducts("kids-thobes");
+  }
+
   // If "men" collection doesn't exist in Shopify, fetch all live products
   if (collectionHandle === "men") {
     const allProductsQuery = `

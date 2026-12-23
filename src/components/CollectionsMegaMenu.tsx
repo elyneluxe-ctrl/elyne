@@ -19,7 +19,8 @@ export default function CollectionsMegaMenu({ onClose }: CollectionsMegaMenuProp
     title: isRtl ? "التشكيلات المتميزة" : "SIGNATURE COLLECTIONS",
     links: [
       { name: t.megaMenu.premiumThobes, href: "/collections/premium-thobes" },
-      { name: t.megaMenu.modernThobes, href: "/collections/modern-thobes" }
+      { name: t.megaMenu.modernThobes, href: "/collections/modern-thobes" },
+      { name: isRtl ? "الإصدار الياباني الفاخر" : "Japanese Luxury Edition", href: "/collections/japanese-luxury-edition" }
     ]
   };
 
