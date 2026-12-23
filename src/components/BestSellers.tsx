@@ -140,7 +140,7 @@ export default function BestSellers() {
                       {parseFloat(product.price?.amount || "599").toFixed(0)} {t.nav.currency}
                     </span>
                     <span className="text-[10px] tracking-wider text-[#5A605C] font-light hidden sm:inline-block">
-                      {isRtl ? "قماش تويوبو ياباني" : "Toyobo Fabric"}
+                      {isRtl ? "شامل الضريبة" : "VAT Incl."}
                     </span>
                   </div>
                 </div>

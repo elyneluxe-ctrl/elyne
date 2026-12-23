@@ -620,9 +620,19 @@ export default function ProductDetailClient({
                 </button>
                 {activeAccordion === "fabric" && (
                   <div className="pt-2 text-xs text-[#5A605C] font-light space-y-1.5 leading-relaxed">
-                    <p>• {isRtl ? "أقمشة تويوبو يابانية ممتازة تمنحك برودة وانسيابية مريحة." : "Premium Zibda high-twist spun fabric for breathable comfort."}</p>
-                    <p>• {isRtl ? "ياقة إماراتية مقواة بحرفية يدوية وأزرار صدفية أصلية." : "Hand-finished Emirati collar and reinforced button loops."}</p>
-                    <p>• {isRtl ? "مقاومة للتجعد ومصممة لأجواء الخليج والمناسبات الرسمية." : "Wrinkle-resistant drape engineered for UAE climate and formal occasions."}</p>
+                    {product.title.toLowerCase().includes("scarf") || product.handle.toLowerCase().includes("scarf") ? (
+                      <>
+                        <p>• {isRtl ? "نسيج قطني فاخر ١٠٠٪ مسامي لراحة طوال اليوم." : "100% breathable premium cotton weave for all-day comfort."}</p>
+                        <p>• {isRtl ? "نقوش منسوجة بحرفية عالية مع حواف متقنة." : "Artisanal woven patterns with traditional finished edges."}</p>
+                        <p>• {isRtl ? "انسيابية خفيفة مثالية للاستخدام اليومي والمناسبات." : "Lightweight drape ideal for everyday and occasion wear."}</p>
+                      </>
+                    ) : (
+                      <>
+                        <p>• {isRtl ? "أقمشة الزبدة الفاخرة تمنحك برودة وانسيابية مريحة." : "Premium Zibda high-twist spun fabric for breathable comfort."}</p>
+                        <p>• {isRtl ? "ياقة إماراتية مقواة بحرفية يدوية وأزرار صدفية أصلية." : "Hand-finished Emirati collar and reinforced button loops."}</p>
+                        <p>• {isRtl ? "مقاومة للتجعد ومصممة لأجواء الخليج والمناسبات الرسمية." : "Wrinkle-resistant drape engineered for UAE climate and formal occasions."}</p>
+                      </>
+                    )}
                   </div>
                 )}
               </div>

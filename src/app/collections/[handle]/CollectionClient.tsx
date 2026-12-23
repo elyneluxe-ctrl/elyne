@@ -59,8 +59,8 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
   "emirati-thobes": {
     titleEn: "EMIRATI THOBES",
     titleAr: "الكنادير الإماراتية الأصيلة",
-    descEn: "Signature handcrafted silhouettes featuring clean single-needle plackets, authentic Tarboosh details, and Zibda Toyobo textiles.",
-    descAr: "كنادير إماراتية أصيلة مفصلة بحرفية يدوية مع تفاصيل الطربوش التراثي وأرقى أقمشة التويوبو الزبدة.",
+    descEn: "Signature handcrafted silhouettes featuring clean single-needle plackets, authentic Tarboosh details, and Zibda Zibda textiles.",
+    descAr: "كنادير إماراتية أصيلة مفصلة بحرفية يدوية مع تفاصيل الطربوش التراثي وأرقى أقمشة الالزبدة الزبدة.",
     heroImage: "/images/product-classic-white.webp"
   },
   "moroccan-thobes": {
@@ -106,10 +106,10 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
     heroImage: "/images/product-sand-beige.webp"
   },
   "japanese-luxury-edition": {
-    titleEn: "JAPANESE LUXURY EDITION",
-    titleAr: "الإصدار الياباني الفاخر",
-    descEn: "Exclusive thobes crafted from fine Japanese textiles with precision tailoring and timeless elegance.",
-    descAr: "كنادير حصرية مصنوعة من أرقى الأقمشة اليابانية بخياطة متقنة وأناقة خالدة.",
+    titleEn: "ZIBDA LUXURY EDITION",
+    titleAr: "إصدار الزبدة الفاخر",
+    descEn: "Exclusive thobes crafted from fine Zibda textiles with precision tailoring and timeless elegance.",
+    descAr: "كنادير حصرية مصنوعة من أرقى أقمشة الزبدة بخياطة متقنة وأناقة خالدة.",
     heroImage: "/images/product-premium-white.webp"
   },
   "thasbih-ring": {

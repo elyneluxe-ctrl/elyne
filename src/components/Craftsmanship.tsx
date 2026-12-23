@@ -15,7 +15,7 @@ export default function Craftsmanship() {
       alt: "Close-up of bespoke Kandura collar construction and buttoning"
     },
     {
-      title: isRtl ? "أقمشة يابانية فاخرة" : "PREMIUM TOYOBO FABRIC",
+      title: isRtl ? "أقمشة الزبدة واليابانية الفاخرة" : "PREMIUM ZIBDA & LUXURY JAPANESE MATERIAL",
       image: "/images/craft-fabric-hq.jpg",
       alt: "Close-up of ultra-fine Zibda breathable crepe fabric drape"
     },

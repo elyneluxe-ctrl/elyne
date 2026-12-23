@@ -105,7 +105,7 @@ export const MOCK_PRODUCTS: Product[] = [
     images: [
       { url: "/images/product-classic-white.webp", altText: "Classic White Thobe - Front Studio View" },
       { url: "/images/story-philosophy-collar-hq.jpg", altText: "Collar & Single-Needle Precision Stitching Detail" },
-      { url: "/images/craft-fabric.webp", altText: "Zibda Toyobo Crepe Textile Weave" },
+      { url: "/images/craft-fabric.webp", altText: "Zibda Zibda Crepe Textile Weave" },
       { url: "/images/story-hero-model-hq.jpg", altText: "Editorial Campaign Drape & Silhouette" }
     ],
     availableForSale: true,
@@ -203,7 +203,7 @@ export const MOCK_PRODUCTS: Product[] = [
       { url: "/images/product-premium-white.webp", altText: "Premium White Thobe Front View" },
       { url: "/images/story-philosophy-collar-hq.jpg", altText: "Master Tailored Stand Collar Detail" },
       { url: "/images/craft-cuff.webp", altText: "Mother-of-Pearl Cuff Finish" },
-      { url: "/images/craft-fabric.webp", altText: "Toyobo Twill Texture" }
+      { url: "/images/craft-fabric.webp", altText: "Zibda Twill Texture" }
     ],
     availableForSale: true,
     category: "premium",
@@ -272,7 +272,7 @@ export const MOCK_KIDS_PRODUCTS: Product[] = [
       { url: "/images/kids-classic-white.jpg", altText: "Junior Classic White Kandura - Front Full Portrait" },
       { url: "/images/kids-white-collar-detail.jpg", altText: "Hand-Braided Tarboosh Tassel & Collar Placket" },
       { url: "/images/kids-white-side-lifestyle.jpg", altText: "Architectural Boutique Lifestyle Angle" },
-      { url: "/images/kids-white-fabric-texture.jpg", altText: "Ultra-Soft Zibda Toyobo Weave & Hemming" }
+      { url: "/images/kids-white-fabric-texture.jpg", altText: "Ultra-Soft Zibda Zibda Weave & Hemming" }
     ],
     availableForSale: true,
     category: "kids",

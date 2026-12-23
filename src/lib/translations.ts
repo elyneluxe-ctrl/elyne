@@ -206,7 +206,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
       thasbihRing: "Thasbih Ring",
       viewAll: "VIEW ALL",
       featuredPiece: "FEATURED ATELIER PIECE",
-      handTailoredEmirati: "Hand-tailored in Dubai with pure Toyobo Zibda fabric"
+      handTailoredEmirati: "Hand-tailored in Dubai with pure Zibda Zibda fabric"
     },
     hero: {
       brandName: "ELYNE LUXE",
@@ -271,7 +271,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
           desc: "Ultra-fine seam density engineered for clean, invisible lines and durability."
         },
         fabric: {
-          title: "Zibda TOYOBO",
+          title: "Zibda Zibda",
           desc: "Silky-smooth, breathable cotton blends selected for fluid drape and wrinkle resistance."
         },
         cuff: {
@@ -323,7 +323,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
       title: "SEARCH THE ATELIER",
       placeholder: "Search Thobes, fabrics, or accessories...",
       suggestions: "POPULAR SEARCHES",
-      trending: ["Classic White Thobe", "Moroccan Hooded Thobe", "Boys Sand Beige", "Toyobo Fabric Thobe"],
+      trending: ["Classic White Thobe", "Moroccan Hooded Thobe", "Boys Sand Beige", "Zibda Fabric Thobe"],
       noResults: "No results found matching your inquiry."
     },
     ourStory: {
@@ -406,7 +406,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
       thasbihRing: "خاتم التسبيح الذكي",
       viewAll: "عرض كافة التصاميم",
       featuredPiece: "إصدار الأتيليه الحصري",
-      handTailoredEmirati: "خياطة يدوية في دبي باستخدام أرقى أقمشة التويوبو الزبدة"
+      handTailoredEmirati: "خياطة يدوية في دبي باستخدام أرقى أقمشة الالزبدة الزبدة"
     },
     hero: {
       brandName: "إيلين لوكس",
@@ -471,7 +471,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
           desc: "كثافة غرز دقيقة للغاية تمنح الحواف مظهراً انسيابياً ومتانة استثنائية."
         },
         fabric: {
-          title: "أقمشة تويوبو الزبدة",
+          title: "أقمشة الزبدة الزبدة",
           desc: "خلطات قطنية حريرية فائقة النعومة ومقاومة للتجعد مع انسيابية ملكية."
         },
         cuff: {
@@ -523,7 +523,7 @@ export const translations: Record<"EN" | "AR", Translations> = {
       title: "ابحث في الأتيليه",
       placeholder: "ابحث عن الكنادير، الأقمشة، أو الملحقات...",
       suggestions: "عمليات البحث الشائعة",
-      trending: ["كندورة بيضاء كلاسيكية", "كندورة مغربية بطاقية", "كندورة أولاد بيج رملي", "كندورة قماش تويوبو"],
+      trending: ["كندورة بيضاء كلاسيكية", "كندورة مغربية بطاقية", "كندورة أولاد بيج رملي", "كندورة قماش الزبدة"],
       noResults: "لم يتم العثور على نتائج تطابق استفسارك."
     },
     ourStory: {

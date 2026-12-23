@@ -20,7 +20,7 @@ export default function CollectionsMegaMenu({ onClose }: CollectionsMegaMenuProp
     links: [
       { name: t.megaMenu.premiumThobes, href: "/collections/premium-thobes" },
       { name: t.megaMenu.modernThobes, href: "/collections/modern-thobes" },
-      { name: isRtl ? "الإصدار الياباني الفاخر" : "Japanese Luxury Edition", href: "/collections/japanese-luxury-edition" }
+      { name: isRtl ? "إصدار الزبدة الفاخر" : "Zibda Luxury Edition", href: "/collections/japanese-luxury-edition" }
     ]
   };
 

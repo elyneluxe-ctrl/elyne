@@ -148,7 +148,7 @@ export default function SearchDrawer() {
                             />
                           </div>
                           <div className="flex flex-col justify-center">
-                            <h4 className="text-xs font-medium tracking-wide text-[#1F2A24] group-hover:text-[#B99A65] transition-colors">
+                            <h4 className="text-xs font-medium tracking-wide uppercase text-[#1F2A24] group-hover:text-[#B99A65] transition-colors">
                               {product.title}
                             </h4>
                             <p className="text-xs font-semibold text-[#1F2A24] mt-1">
