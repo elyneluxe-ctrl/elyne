@@ -51,11 +51,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 pb-14 border-b border-[#2C3B33]">
           {/* Logo & Brand Identity */}
           <div
-            className={`md:col-span-3 lg:col-span-3 ${
-              isRtl
+            className={`md:col-span-3 lg:col-span-3 ${isRtl
                 ? "pl-0 md:pl-6 md:border-l md:border-[#2C3B33] text-right"
                 : "pr-0 md:pr-6 md:border-r md:border-[#2C3B33] text-left"
-            }`}
+              }`}
           >
             <Link href="/" className="inline-block group" aria-label="ELYNE LUXE Homepage">
               <div className="w-44 sm:w-48 aspect-[2726/942] relative transition-transform duration-300 group-hover:scale-[1.02]">
@@ -81,19 +80,19 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5 text-xs text-[#F9F5EF]/75 font-light tracking-wide">
                 <li>
-                  <a href="#collection-men" className="hover:text-[#B99A65] transition-colors">
+                  <Link href="/collections/men" className="hover:text-[#B99A65] transition-colors">
                     {t.nav.men}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#collection-boys" className="hover:text-[#B99A65] transition-colors">
+                  <Link href="/collections/kids-thobes" className="hover:text-[#B99A65] transition-colors">
                     {t.nav.boys}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#best-sellers" className="hover:text-[#B99A65] transition-colors">
+                  <Link href="/collections/best-sellers" className="hover:text-[#B99A65] transition-colors">
                     {t.nav.collections}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -124,68 +123,24 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5 text-xs text-[#F9F5EF]/75 font-light tracking-wide">
                 <li>
-                  <a
-                    href="#shipping"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(
-                        isRtl
-                          ? "توصيل سريع مجاني لكافة إمارات الدولة خلال ٢-٣ أيام عمل."
-                          : "Complimentary delivery across all UAE Emirates within 2-3 business days."
-                      );
-                    }}
-                    className="hover:text-[#B99A65] transition-colors"
-                  >
+                  <Link href="/shipping" className="hover:text-[#B99A65] transition-colors">
                     {t.footer.shipping}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#returns"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(
-                        isRtl
-                          ? "استبدال واسترجاع مجاني خلال ١٤ يوماً لكافة المقاسات القياسية."
-                          : "Complimentary 14-day luxury exchange and returns on all standard sizes."
-                      );
-                    }}
-                    className="hover:text-[#B99A65] transition-colors"
-                  >
+                  <Link href="/returns" className="hover:text-[#B99A65] transition-colors">
                     {t.footer.returns}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#privacy"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(
-                        isRtl
-                          ? "إيلين لوكس تحرص على سرية وأمان بيانات عملائها الكرام."
-                          : "ELYNE LUXE respects your privacy. All client details are securely encrypted."
-                      );
-                    }}
-                    className="hover:text-[#B99A65] transition-colors"
-                  >
+                  <Link href="/privacy-policy" className="hover:text-[#B99A65] transition-colors">
                     {t.footer.privacy}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#terms"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(
-                        isRtl
-                          ? "الشروط والأحكام المعتمدة لدار إيلين لوكس للأزياء الفاخرة."
-                          : "ELYNE LUXE standard terms and conditions of purchase."
-                      );
-                    }}
-                    className="hover:text-[#B99A65] transition-colors"
-                  >
+                  <Link href="/terms" className="hover:text-[#B99A65] transition-colors">
                     {t.footer.terms}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -206,47 +161,16 @@ export default function Footer() {
                   <InstagramIcon className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="ELYNE LUXE on Facebook"
-                  className="hover:text-[#B99A65] transition-colors p-1"
-                >
-                  <FacebookIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://tiktok.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="ELYNE LUXE on TikTok"
-                  className="hover:text-[#B99A65] transition-colors p-1"
-                >
-                  <TikTokIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="ELYNE LUXE on YouTube"
-                  className="hover:text-[#B99A65] transition-colors p-1"
-                >
-                  <YoutubeIcon className="w-4 h-4" />
-                </a>
-              </div>
-
-              {/* Direct Atelier WhatsApp */}
-              <div className="flex items-center">
-                <a
                   href="https://wa.me/971509749780"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Chat on WhatsApp"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity shadow-sm"
+                  className="hover:text-[#B99A65] transition-colors p-1"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="w-5 h-5"
+                    className="w-4 h-4"
                     aria-hidden="true"
                   >
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.734-.172 1.438z" />

@@ -83,7 +83,7 @@ export default function CartDrawer() {
                     {/* Item Thumbnail */}
                     <div className="relative w-20 h-26 bg-[#EBE5D8] shrink-0 overflow-hidden">
                       <Image
-                        src={item.product.featuredImage.url}
+                        src={item.variant.image?.url || item.product.featuredImage.url}
                         alt={item.product.title}
                         fill
                         className="object-cover object-top"

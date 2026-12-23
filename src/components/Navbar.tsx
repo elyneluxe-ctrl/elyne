@@ -226,15 +226,7 @@ export default function Navbar() {
 
           {/* Account Icon */}
           <Link
-            href="#account"
-            onClick={(e) => {
-              e.preventDefault();
-              alert(
-                isRtl
-                  ? "بوابة عملاء إيلين لوكس لكبار الشخصيات"
-                  : "ELYNE LUXE VIP Client Portal"
-              );
-            }}
+            href="/account"
             className="hidden sm:inline-block hover:text-[#B99A65] transition-colors p-1 focus:outline-none"
             aria-label={t.nav.accountLabel}
           >

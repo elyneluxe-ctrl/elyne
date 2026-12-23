@@ -16,9 +16,7 @@ export default function BoysMegaMenu({ onClose }: BoysMegaMenuProps) {
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const links = [
-    { name: t.megaMenu.kidsThobes, href: "/collections/kids-thobes" },
-    { name: t.megaMenu.newArrivals, href: "/collections/new-arrivals" },
-    { name: t.megaMenu.bestSellers, href: "/collections/best-sellers" }
+    { name: t.megaMenu.kidsThobes, href: "/collections/kids-thobes" }
   ];
 
   return (

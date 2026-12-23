@@ -386,7 +386,7 @@ export async function shopifyFetch<T>({
         "X-Shopify-Storefront-Access-Token": SHOPIFY_ACCESS_TOKEN
       },
       body: JSON.stringify({ query, variables }),
-      next: { revalidate: 60 }
+      cache: "no-store"
     });
 
     if (!res.ok) {
@@ -558,8 +558,8 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     return getCollectionProducts("kids-thobes");
   }
 
-  // If "men" collection doesn't exist in Shopify, fetch all live products
-  if (collectionHandle === "men") {
+  // If "men" or "headscarf" collection doesn't exist or is empty in Shopify, fetch all live products and filter
+  if (collectionHandle === "men" || collectionHandle === "headscarf") {
     const allProductsQuery = `
       query GetAllProducts {
         products(first: 24) {
@@ -622,7 +622,15 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     }>({ query: allProductsQuery });
 
     if (allData?.products?.edges?.length) {
-      return allData.products.edges.map(({ node }) => ({
+      return allData.products.edges
+        .filter(({ node }) => {
+          const text = `${node.title} ${node.handle}`.toLowerCase();
+          if (collectionHandle === "headscarf") {
+            return text.includes("scarf");
+          }
+          return !/\b(boy|boys|kid|kids)\b/.test(text);
+        })
+        .map(({ node }) => ({
         id: node.id,
         handle: node.handle,
         title: node.title,

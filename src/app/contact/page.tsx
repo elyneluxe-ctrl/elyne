@@ -331,7 +331,7 @@ export default function ContactPage() {
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+971 50 000 0000"
+                      placeholder="+971 50 974 9780"
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#DCD5C7] text-sm text-[#1F2A24] focus:outline-none focus:border-[#1F2A24] transition-colors"
                       dir="ltr"
                     />
