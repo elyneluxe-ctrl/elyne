@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SizeChartModal from "@/components/SizeChartModal";
 import { useCart } from "@/context/CartContext";
 import { Product, getProductByHandle, getBestSellerProducts, createShopifyCart } from "@/lib/shopify";
 import {
@@ -60,6 +61,7 @@ export default function ProductDetailClient({
   const [addedAnimation, setAddedAnimation] = useState(false);
   const [isBuyingNow, setIsBuyingNow] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState<string | null>("fabric");
+  const [isSizeChartOpen, setIsSizeChartOpen] = useState(false);
 
   useEffect(() => {
     async function loadProduct() {
@@ -438,6 +440,16 @@ export default function ProductDetailClient({
                         <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#1F2A24]">
                           {option.name}: <span className="font-light text-[#5A605C]">{currentValue}</span>
                         </span>
+                        {isSizeOption && (
+                          <button
+                            type="button"
+                            onClick={() => setIsSizeChartOpen(true)}
+                            className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-[11px] font-semibold tracking-[0.12em] uppercase text-[#B99A65] hover:text-[#1F2A24] transition-colors cursor-pointer"
+                          >
+                            <Ruler className="w-3.5 h-3.5" />
+                            <span>{isRtl ? "دليل المقاسات" : "SIZE CHART"}</span>
+                          </button>
+                        )}
                       </div>
 
                       {/* Option Pills Grid */}
@@ -474,6 +486,14 @@ export default function ProductDetailClient({
                   <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#1F2A24]">
                     {isRtl ? "اختر المقاس (طول الثوب)" : "SELECT SIZE (THOBE LENGTH)"}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsSizeChartOpen(true)}
+                    className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-[11px] font-semibold tracking-[0.12em] uppercase text-[#B99A65] hover:text-[#1F2A24] transition-colors cursor-pointer"
+                  >
+                    <Ruler className="w-3.5 h-3.5" />
+                    <span>{isRtl ? "دليل المقاسات" : "SIZE CHART"}</span>
+                  </button>
                 </div>
 
                 {/* Size Pills Grid */}
@@ -779,6 +799,17 @@ export default function ProductDetailClient({
 
       {/* Footer */}
       <Footer />
+
+      <SizeChartModal
+        isOpen={isSizeChartOpen}
+        onClose={() => setIsSizeChartOpen(false)}
+        defaultTab={
+          /boy|kid/i.test(`${product.title} ${product.handle}`) ||
+          product.availableSizes?.some((s) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(s))
+            ? "kids"
+            : "men"
+        }
+      />
     </main>
   );
 }
