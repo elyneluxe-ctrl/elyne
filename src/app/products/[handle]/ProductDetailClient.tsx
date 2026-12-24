@@ -805,7 +805,10 @@ export default function ProductDetailClient({
         onClose={() => setIsSizeChartOpen(false)}
         defaultTab={
           /boy|kid/i.test(`${product.title} ${product.handle}`) ||
-          product.availableSizes?.some((s) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(s))
+          product.options?.some((o) =>
+            o.values.some((v) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(v.trim()))
+          ) ||
+          product.availableSizes?.some((s) => /\b(34|36|38|40|42|44|46|48|50)\b/.test(s))
             ? "kids"
             : "men"
         }
