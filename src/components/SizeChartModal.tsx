@@ -32,9 +32,9 @@ export default function SizeChartModal({
   onClose: () => void;
   defaultTab?: "men" | "kids";
 }) {
-  const [tab, setTab] = useState<"men" | "kids">(defaultTab);
-
   if (!isOpen) return null;
+
+  const tab = defaultTab;
 
   return (
     <div
@@ -69,34 +69,8 @@ export default function SizeChartModal({
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className="flex space-x-2 mt-5 mb-5">
-          <button
-            type="button"
-            onClick={() => setTab("men")}
-            className={`px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase border transition-colors cursor-pointer ${
-              tab === "men"
-                ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24]"
-                : "bg-white text-[#1F2A24] border-[#D6CEBE] hover:border-[#1F2A24]"
-            }`}
-          >
-            MEN&apos;S SIZE CHART
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("kids")}
-            className={`px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase border transition-colors cursor-pointer ${
-              tab === "kids"
-                ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24]"
-                : "bg-white text-[#1F2A24] border-[#D6CEBE] hover:border-[#1F2A24]"
-            }`}
-          >
-            BOYS&apos; / KIDS&apos; SIZE CHART
-          </button>
-        </div>
-
         {/* Table */}
-        <div className="overflow-x-auto border border-[#D6CEBE] bg-white">
+        <div className="overflow-x-auto border border-[#D6CEBE] bg-white mt-5">
           {tab === "men" ? (
             <table className="w-full text-center text-xs border-collapse">
               <thead>
