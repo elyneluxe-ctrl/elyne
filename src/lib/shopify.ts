@@ -562,7 +562,16 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
   if (collectionHandle === "men" || collectionHandle === "headscarf") {
     const allProductsQuery = `
       query GetAllProducts {
-        products(first: 24) {
+        kidsCollection: collection(handle: "kids-thobes") {
+          products(first: 50) {
+            edges {
+              node {
+                id
+              }
+            }
+          }
+        }
+        products(first: 50) {
           edges {
             node {
               id
@@ -605,6 +614,11 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
       }
     `;
     const allData = await shopifyFetch<{
+      kidsCollection?: {
+        products: {
+          edges: Array<{ node: { id: string } }>;
+        };
+      } | null;
       products: {
         edges: Array<{
           node: {
@@ -622,11 +636,17 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     }>({ query: allProductsQuery });
 
     if (allData?.products?.edges?.length) {
+      const kidsProductIds = new Set(
+        (allData.kidsCollection?.products?.edges || []).map((e) => e.node.id)
+      );
       return allData.products.edges
         .filter(({ node }) => {
           const text = `${node.title} ${node.handle}`.toLowerCase();
           if (collectionHandle === "headscarf") {
             return text.includes("scarf");
+          }
+          if (kidsProductIds.has(node.id)) {
+            return false;
           }
           return !/\b(boy|boys|kid|kids)\b/.test(text);
         })

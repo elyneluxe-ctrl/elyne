@@ -15,14 +15,14 @@ export default function Craftsmanship() {
       alt: "Close-up of bespoke Kandura collar construction and buttoning"
     },
     {
-      title: isRtl ? "أقمشة الزبدة واليابانية الفاخرة" : "PREMIUM ZIBDA & LUXURY JAPANESE MATERIAL",
+      title: isRtl ? "قماش الزبدة الفاخر" : "ZIBDA PREMIUM MATERIAL",
       image: "/images/craft-fabric-hq.jpg",
       alt: "Close-up of ultra-fine Zibda breathable crepe fabric drape"
     },
     {
-      title: isRtl ? "تشطيب الأكمام" : "CUFF FINISHING",
-      image: "/images/craft-cuff-hq.jpg",
-      alt: "Close-up of sleeve cuff tailoring and mother-of-pearl button"
+      title: isRtl ? "قماش ياباني فاخر" : "LUXURY JAPANESE MATERIAL",
+      image: "/images/craft-japanese-black.png",
+      alt: "Close-up of luxury jet-black Japanese thobe fabric drape"
     },
     {
       title: isRtl ? "دقة الخياطة" : "PRECISION STITCHING",
