@@ -140,14 +140,14 @@ export default function ProductDetailClient({
       (currentVariant?.image?.url ? currentVariant : null) ||
       (selectedColor
         ? product.variants.find(
-            (v) =>
-              v.image?.url &&
-              v.selectedOptions?.some(
-                (o) =>
-                  ["color", "colour"].includes(o.name.toLowerCase()) &&
-                  o.value.toLowerCase() === selectedColor
-              )
-          )
+          (v) =>
+            v.image?.url &&
+            v.selectedOptions?.some(
+              (o) =>
+                ["color", "colour"].includes(o.name.toLowerCase()) &&
+                o.value.toLowerCase() === selectedColor
+            )
+        )
         : null);
 
     if (variantWithImage?.image?.url) {
@@ -319,11 +319,10 @@ export default function ProductDetailClient({
                   <button
                     key={img.url + i}
                     onClick={() => setActiveImageIndex(i)}
-                    className={`relative w-20 h-24 sm:w-22 sm:h-28 bg-[#EFE9DF] overflow-hidden border transition-all shrink-0 group ${
-                      activeImageIndex === i
+                    className={`relative w-20 h-24 sm:w-22 sm:h-28 bg-[#EFE9DF] overflow-hidden border transition-all shrink-0 group ${activeImageIndex === i
                         ? "border-[#B99A65] ring-2 ring-[#B99A65] shadow-sm"
                         : "border-[#DCD5C7] opacity-70 hover:opacity-100 hover:border-[#1F2A24]"
-                    }`}
+                      }`}
                     aria-label={`View angle ${i + 1}`}
                   >
                     <Image
@@ -360,9 +359,8 @@ export default function ProductDetailClient({
                       e.stopPropagation();
                       handlePrevImage();
                     }}
-                    className={`absolute top-1/2 -translate-y-1/2 ${
-                      isRtl ? "right-3" : "left-3"
-                    } z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 hover:bg-white text-[#1F2A24] shadow-md flex items-center justify-center transition-all duration-200 active:scale-95`}
+                    className={`absolute top-1/2 -translate-y-1/2 ${isRtl ? "right-3" : "left-3"
+                      } z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 hover:bg-white text-[#1F2A24] shadow-md flex items-center justify-center transition-all duration-200 active:scale-95`}
                     aria-label="Previous image angle"
                   >
                     {isRtl ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
@@ -372,9 +370,8 @@ export default function ProductDetailClient({
                       e.stopPropagation();
                       handleNextImage();
                     }}
-                    className={`absolute top-1/2 -translate-y-1/2 ${
-                      isRtl ? "left-3" : "right-3"
-                    } z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 hover:bg-white text-[#1F2A24] shadow-md flex items-center justify-center transition-all duration-200 active:scale-95`}
+                    className={`absolute top-1/2 -translate-y-1/2 ${isRtl ? "left-3" : "right-3"
+                      } z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 hover:bg-white text-[#1F2A24] shadow-md flex items-center justify-center transition-all duration-200 active:scale-95`}
                     aria-label="Next image angle"
                   >
                     {isRtl ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
@@ -385,9 +382,8 @@ export default function ProductDetailClient({
               {/* Image Counter Badge */}
               {images.length > 1 && (
                 <div
-                  className={`absolute bottom-3 ${
-                    isRtl ? "left-3" : "right-3"
-                  } z-20 bg-black/65 backdrop-blur-xs text-white text-[10px] font-medium tracking-widest px-2.5 py-1`}
+                  className={`absolute bottom-3 ${isRtl ? "left-3" : "right-3"
+                    } z-20 bg-black/65 backdrop-blur-xs text-white text-[10px] font-medium tracking-widest px-2.5 py-1`}
                 >
                   {activeImageIndex + 1} / {images.length}
                 </div>
@@ -408,7 +404,7 @@ export default function ProductDetailClient({
             <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#B99A65] block mb-2">
               {product.title.toLowerCase().includes("moroccan")
                 ? isRtl ? "الفخامة المغربية الأصيلة" : "MOROCCAN TRADITIONAL LUXURY"
-                : isRtl ? "الإصدار الياباني الفاخر" : "JAPANESE LUXURY EDITION"}
+                : isRtl ? "الزبدة الفاخرة" : "PREMIUM ZIBDA"}
             </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.1em] text-[#1F2A24] uppercase leading-tight mb-3">
               {product.title}
@@ -467,11 +463,10 @@ export default function ProductDetailClient({
                                   setSelectedSize(val);
                                 }
                               }}
-                              className={`px-4 py-2.5 text-xs tracking-wider font-medium border transition-all ${
-                                isSelected
+                              className={`px-4 py-2.5 text-xs tracking-wider font-medium border transition-all ${isSelected
                                   ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24] shadow-sm"
                                   : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
-                              }`}
+                                }`}
                             >
                               {val}
                             </button>
@@ -504,11 +499,10 @@ export default function ProductDetailClient({
                     <button
                       key={size}
                       onClick={() => setSelectedSize(size)}
-                      className={`py-3 text-xs tracking-wider font-medium border transition-all ${
-                        selectedSize === size
+                      className={`py-3 text-xs tracking-wider font-medium border transition-all ${selectedSize === size
                           ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24] shadow-sm"
                           : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
-                      }`}
+                        }`}
                     >
                       {size}
                     </button>
@@ -724,11 +718,10 @@ export default function ProductDetailClient({
                     setActiveImageIndex(i);
                     window.scrollTo({ top: 180, behavior: "smooth" });
                   }}
-                  className={`group cursor-pointer flex flex-col bg-white border transition-all duration-300 overflow-hidden ${
-                    activeImageIndex === i
+                  className={`group cursor-pointer flex flex-col bg-white border transition-all duration-300 overflow-hidden ${activeImageIndex === i
                       ? "border-[#B99A65] ring-2 ring-[#B99A65]/40 shadow-md"
                       : "border-[#E5DFD4] hover:border-[#B99A65]"
-                  }`}
+                    }`}
                 >
                   <div className="relative aspect-[3/4] w-full bg-[#EFE9DF] overflow-hidden">
                     <Image
@@ -831,10 +824,10 @@ export default function ProductDetailClient({
         onClose={() => setIsSizeChartOpen(false)}
         defaultTab={
           /boy|kid/i.test(`${product.title} ${product.handle}`) ||
-          product.options?.some((o) =>
-            o.values.some((v) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(v.trim()))
-          ) ||
-          product.availableSizes?.some((s) => /\b(34|36|38|40|42|44|46|48|50)\b/.test(s))
+            product.options?.some((o) =>
+              o.values.some((v) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(v.trim()))
+            ) ||
+            product.availableSizes?.some((s) => /\b(34|36|38|40|42|44|46|48|50)\b/.test(s))
             ? "kids"
             : "men"
         }
