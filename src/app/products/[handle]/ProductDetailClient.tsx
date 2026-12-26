@@ -406,7 +406,9 @@ export default function ProductDetailClient({
           <div className={`lg:col-span-5 flex flex-col justify-start ${isRtl ? "text-right" : "text-left"}`}>
             {/* Title & Category */}
             <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#B99A65] block mb-2">
-              {isRtl ? "الفخامة الإماراتية الأصيلة" : "EMIRATI TRADITIONAL LUXURY"}
+              {product.title.toLowerCase().includes("moroccan")
+                ? isRtl ? "الفخامة المغربية الأصيلة" : "MOROCCAN TRADITIONAL LUXURY"
+                : isRtl ? "الإصدار الياباني الفاخر" : "JAPANESE LUXURY EDITION"}
             </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.1em] text-[#1F2A24] uppercase leading-tight mb-3">
               {product.title}

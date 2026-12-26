@@ -106,10 +106,10 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
     heroImage: "/images/product-sand-beige.webp"
   },
   "japanese-luxury-edition": {
-    titleEn: "ZIBDA LUXURY EDITION",
-    titleAr: "إصدار الزبدة الفاخر",
-    descEn: "Exclusive thobes crafted from fine Zibda textiles with precision tailoring and timeless elegance.",
-    descAr: "كنادير حصرية مصنوعة من أرقى أقمشة الزبدة بخياطة متقنة وأناقة خالدة.",
+    titleEn: "JAPANESE LUXURY EDITION",
+    titleAr: "الإصدار الياباني الفاخر",
+    descEn: "Exclusive thobes crafted from fine Japanese textiles with precision tailoring and timeless elegance.",
+    descAr: "كنادير حصرية مصنوعة من أرقى الأقمشة اليابانية بخياطة متقنة وأناقة خالدة.",
     heroImage: "/images/product-premium-white.webp"
   },
   "thasbih-ring": {
