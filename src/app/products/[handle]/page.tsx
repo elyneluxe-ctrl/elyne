@@ -83,6 +83,8 @@ async function ProductDetailContent({
             applicableCountry: "AE",
             returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
             merchantReturnDays: 14,
+            refundType: "https://schema.org/FullRefund",
+            merchantReturnLink: `${SITE_URL}/returns`,
           },
           shippingDetails: {
             "@type": "OfferShippingDetails",
