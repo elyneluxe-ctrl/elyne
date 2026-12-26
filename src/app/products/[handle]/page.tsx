@@ -55,13 +55,18 @@ async function ProductDetailContent({
   const categoryName = isKids ? "Boys" : "Men";
   const categoryUrl = isKids ? `${SITE_URL}/collections/kids-thobes` : `${SITE_URL}/collections/men`;
 
+  const cleanDescription = (initialProduct.description || "")
+    .replace(/\*/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Product",
         name: initialProduct.title,
-        description: initialProduct.description,
+        description: cleanDescription,
         image: initialProduct.images?.map((i) => i.url) || [initialProduct.featuredImage?.url],
         brand: { "@type": "Brand", name: "Elyne Luxe" },
         url: `${SITE_URL}/products/${initialProduct.handle}`,
@@ -73,6 +78,34 @@ async function ProductDetailContent({
           availability: initialProduct.availableForSale
             ? "https://schema.org/InStock"
             : "https://schema.org/OutOfStock",
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "AE",
+            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 14,
+          },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "AE",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 1,
+                maxValue: 2,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 2,
+                maxValue: 3,
+                unitCode: "DAY",
+              },
+            },
+          },
         },
       },
       {
