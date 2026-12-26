@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Returns & Exchanges | Elyne Luxe UAE",
+  description: "14-day return and size exchange policy on standard-size Elyne Luxe garments.",
+  alternates: { canonical: "/returns" },
+};
 
 export default function ReturnsPage() {
   return (

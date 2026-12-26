@@ -797,6 +797,30 @@ export default function ProductDetailClient({
         </section>
       )}
 
+      {/* Mobile Sticky Add to Bag Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#F9F5EF]/95 backdrop-blur-md border-t border-[#D6CEBE] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1F2A24] truncate">
+            {product.title}
+          </p>
+          <p className="text-xs font-semibold text-[#B99A65]">
+            {t.nav.currency} {displayPrice.amount}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={!isAvailableForSale}
+          className="shrink-0 px-5 py-2.5 bg-[#1F2A24] text-[#F9F5EF] text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-[#B99A65] hover:text-[#1F2A24] disabled:opacity-50 transition-colors"
+        >
+          {!isAvailableForSale
+            ? isRtl ? "نفذت الكمية" : "OUT OF STOCK"
+            : addedAnimation
+              ? isRtl ? "تمت الإضافة" : "ADDED"
+              : isRtl ? "أضف للحقيبة" : "ADD TO BAG"}
+        </button>
+      </div>
+
       {/* Footer */}
       <Footer />
 

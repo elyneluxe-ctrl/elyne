@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions | Elyne Luxe UAE",
+  description: "Terms and conditions governing purchases, pricing in AED, and intellectual property at Elyne Luxe.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (

@@ -1,4 +1,5 @@
 import React from "react";
+import { getBestSellerProducts } from "@/lib/shopify";
 import Navbar from "@/components/Navbar";
 import HeroVideo from "@/components/HeroVideo";
 import BrandIntroduction from "@/components/BrandIntroduction";
@@ -10,7 +11,8 @@ import CampaignBanner from "@/components/CampaignBanner";
 import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const bestSellers = await getBestSellerProducts();
   return (
     <main className="min-h-screen bg-[#F9F5EF] flex flex-col selection:bg-[#1F2A24] selection:text-[#F9F5EF]">
       {/* 01. Transparent to Solid Luxury Navbar & Mega Menu */}
@@ -29,7 +31,7 @@ export default function HomePage() {
       <KidsCollectionSection />
 
       {/* 05. Best Sellers: Four-column dynamically loaded Kanduras */}
-      <BestSellers />
+      <BestSellers initialProducts={bestSellers} />
 
       {/* 7. Craftsmanship: Details Define Elegance & Macro Photography */}
       <Craftsmanship />

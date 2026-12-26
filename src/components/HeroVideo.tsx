@@ -9,8 +9,17 @@ import { useCart } from "@/context/CartContext";
 export default function HeroVideo() {
   const desktopVideoRef = useRef<HTMLVideoElement>(null);
   const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const { t, isRtl } = useCart();
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const desktopVideo = desktopVideoRef.current;
@@ -56,35 +65,37 @@ export default function HeroVideo() {
 
   return (
     <section className="relative w-full h-[92vh] sm:h-[95vh] lg:h-screen min-h-[640px] max-h-[1080px] bg-[#161F1A] overflow-hidden flex items-center">
-      {/* Background Media: Native Responsive Videos for Desktop & Mobile */}
+      {/* Background Media: Render only the matching device video so mobile/desktop never download both */}
       <div className="absolute inset-0 w-full h-full overflow-hidden bg-transparent">
-        {/* Mobile View Video (< 768px): Enhanced TensorPix mobile video */}
-        <video
-          ref={mobileVideoRef}
-          src="/videos/elyne-hero-mobile.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          preload="auto"
-          className="block md:hidden w-full h-full object-cover object-center transform-gpu will-change-transform"
-        />
+        {isDesktop === false && (
+          <video
+            ref={mobileVideoRef}
+            src="/videos/elyne-hero-mobile.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls={false}
+            disablePictureInPicture
+            preload="metadata"
+            className="w-full h-full object-cover object-center transform-gpu will-change-transform"
+          />
+        )}
 
-        {/* Desktop View Video (>= 768px): Enhanced TensorPix widescreen video */}
-        <video
-          ref={desktopVideoRef}
-          src="/videos/elyne-hero-desktop.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          preload="auto"
-          className="hidden md:block w-full h-full object-cover object-center transform-gpu will-change-transform"
-        />
+        {isDesktop === true && (
+          <video
+            ref={desktopVideoRef}
+            src="/videos/elyne-hero-desktop.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls={false}
+            disablePictureInPicture
+            preload="metadata"
+            className="w-full h-full object-cover object-center transform-gpu will-change-transform"
+          />
+        )}
       </div>
 
       {/* Hero Content positioned ~7% from left/right */}

@@ -1,9 +1,11 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import ProductDetailClient from "./ProductDetailClient";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getProductByHandle, MOCK_PRODUCTS, MOCK_KIDS_PRODUCTS } from "@/lib/shopify";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   const all = [...MOCK_PRODUCTS, ...MOCK_KIDS_PRODUCTS];
@@ -21,8 +23,8 @@ export async function generateMetadata({
   const product = await getProductByHandle(handle);
   if (!product) {
     return {
-      title: "Product | Elyne Luxe UAE",
-      alternates: { canonical: `/products/${handle}` },
+      title: "Product Not Found | Elyne Luxe",
+      robots: { index: false, follow: false },
     };
   }
   return {
@@ -46,7 +48,58 @@ async function ProductDetailContent({
 }) {
   const { handle } = await params;
   const initialProduct = await getProductByHandle(handle);
-  return <ProductDetailClient handle={handle} initialProduct={initialProduct} />;
+  if (!initialProduct) {
+    notFound();
+  }
+  const isKids = /boy|kid/i.test(`${initialProduct.title} ${initialProduct.handle}`);
+  const categoryName = isKids ? "Boys" : "Men";
+  const categoryUrl = isKids ? `${SITE_URL}/collections/kids-thobes` : `${SITE_URL}/collections/men`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        name: initialProduct.title,
+        description: initialProduct.description,
+        image: initialProduct.images?.map((i) => i.url) || [initialProduct.featuredImage?.url],
+        brand: { "@type": "Brand", name: "Elyne Luxe" },
+        url: `${SITE_URL}/products/${initialProduct.handle}`,
+        offers: {
+          "@type": "Offer",
+          url: `${SITE_URL}/products/${initialProduct.handle}`,
+          priceCurrency: initialProduct.price?.currencyCode || "AED",
+          price: initialProduct.price?.amount,
+          availability: initialProduct.availableForSale
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: categoryName, item: categoryUrl },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: initialProduct.title,
+            item: `${SITE_URL}/products/${initialProduct.handle}`,
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProductDetailClient handle={handle} initialProduct={initialProduct} />
+    </>
+  );
 }
 
 export default function ProductDetailPage({

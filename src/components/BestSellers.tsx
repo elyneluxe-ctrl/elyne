@@ -8,13 +8,14 @@ import { useCart } from "@/context/CartContext";
 import { Product, getBestSellerProducts } from "@/lib/shopify";
 import { motion } from "framer-motion";
 
-export default function BestSellers() {
+export default function BestSellers({ initialProducts = [] }: { initialProducts?: Product[] }) {
   const { wishlist, toggleWishlist, setQuickViewProduct, addToCart, t, isRtl } = useCart();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [loading, setLoading] = useState(initialProducts.length === 0);
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   useEffect(() => {
+    if (initialProducts.length > 0) return;
     async function load() {
       try {
         const prods = await getBestSellerProducts();

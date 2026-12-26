@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Shipping & Delivery | Elyne Luxe UAE",
+  description: "UAE & GCC delivery timelines, order tracking, and signature packaging at Elyne Luxe.",
+  alternates: { canonical: "/shipping" },
+};
 
 export default function ShippingPage() {
   return (

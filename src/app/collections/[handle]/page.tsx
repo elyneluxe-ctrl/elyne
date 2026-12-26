@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import CollectionClient from "./CollectionClient";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -74,6 +75,9 @@ async function CollectionContent({
 }) {
   const { handle } = await params;
   const initialProducts = await getCollectionProducts(handle);
+  if (!KNOWN_COLLECTIONS.includes(handle) && initialProducts.length === 0) {
+    notFound();
+  }
   return <CollectionClient handle={handle} initialProducts={initialProducts} />;
 }
 

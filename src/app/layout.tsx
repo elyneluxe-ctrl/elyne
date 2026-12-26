@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import { Montserrat, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
@@ -21,7 +22,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://elyneluxe.com"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/"
   },
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ELYNE LUXE | A Signature of Elegance | بصمة الأناقة",
     description: "Heritage meets modern elegance. Premium Thobes for Men & Boys. أصالة تلتقي بالأناقة العصرية.",
-    url: "https://elyneluxe.com",
+    url: SITE_URL,
     siteName: "ELYNE LUXE",
     images: [
       {
@@ -99,7 +100,7 @@ export default function RootLayout({
                 {
                   "@type": "Organization",
                   name: "ELYNE LUXE",
-                  url: "https://elyneluxe.com",
+                  url: SITE_URL,
                   logo: "https://elyneluxe.com/icon-512.png",
                   sameAs: [
                     "https://www.instagram.com/elyne__luxe"
