@@ -13,6 +13,21 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  htmlLimitedBots: /.*/,
+  async redirects() {
+    return [
+      {
+        source: "/collections/boys",
+        destination: "/collections/kids-thobes",
+        permanent: true,
+      },
+      {
+        source: "/collections/premium",
+        destination: "/collections/premium-thobes",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

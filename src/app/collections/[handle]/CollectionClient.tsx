@@ -245,6 +245,7 @@ export default function CollectionClient({
               {isRtl ? "ترتيب حسب:" : "SORT BY:"}
             </span>
             <select
+              aria-label={isRtl ? "ترتيب المنتجات" : "Sort products"}
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
               className="bg-white border border-[#D6CEBE] text-[#1F2A24] px-3 py-2 text-xs uppercase tracking-wider focus:outline-none focus:border-[#1F2A24] cursor-pointer"
