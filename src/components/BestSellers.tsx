@@ -60,11 +60,11 @@ export default function BestSellers() {
             return (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="group flex flex-col"
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="group flex flex-col will-change-transform"
               >
                 {/* Product Image Card */}
                 <div className="relative aspect-[3/4] w-full bg-[#EFE9DF] overflow-hidden rounded-t-[4px]">

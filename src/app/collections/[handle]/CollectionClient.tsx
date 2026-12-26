@@ -283,11 +283,11 @@ export default function CollectionClient({
             return (
               <motion.div
                 key={prod.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.5 }}
-                className="group flex flex-col bg-white border border-[#EBE5D8] hover:border-[#B99A65]/60 hover:shadow-md transition-all duration-300"
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="group flex flex-col bg-white border border-[#EBE5D8] hover:border-[#B99A65]/60 hover:shadow-md transition-all duration-300 will-change-transform"
               >
                 <Link href={`/products/${prod.handle}`} prefetch={true} className="flex flex-col flex-1 cursor-pointer">
                 {/* Visual Image */}
