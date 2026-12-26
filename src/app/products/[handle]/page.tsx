@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import ProductDetailClient from "./ProductDetailClient";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,6 +10,33 @@ export function generateStaticParams() {
   return all.map((p) => ({
     handle: p.handle
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ handle: string }>;
+}): Promise<Metadata> {
+  const { handle } = await params;
+  const product = await getProductByHandle(handle);
+  if (!product) {
+    return {
+      title: "Product | Elyne Luxe UAE",
+      alternates: { canonical: `/products/${handle}` },
+    };
+  }
+  return {
+    title: `${product.title} UAE | Elyne Luxe`,
+    description: product.description?.slice(0, 155) || `Shop ${product.title} at Elyne Luxe UAE.`,
+    alternates: {
+      canonical: `/products/${handle}`,
+    },
+    openGraph: {
+      title: `${product.title} | Elyne Luxe`,
+      description: product.description?.slice(0, 155),
+      images: product.featuredImage?.url ? [{ url: product.featuredImage.url }] : [],
+    },
+  };
 }
 
 async function ProductDetailContent({

@@ -289,14 +289,19 @@ export default function Navbar() {
               <div className="p-6">
                 {/* Mobile Drawer Header with Logo & Close */}
                 <div className="flex items-center justify-between pb-6 border-b border-[#2C3B33]">
-                  <div className="h-11 w-[140px] relative">
+                  <Link
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="h-11 w-[140px] relative block"
+                    aria-label="ELYNE LUXE Homepage"
+                  >
                     <Image
                       src="/images/elyne-luxe-logo-white.png"
                       alt="ELYNE LUXE"
                       fill
                       className="object-contain object-left rtl:object-right"
                     />
-                  </div>
+                  </Link>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
                     className="text-[#F9F5EF]/70 hover:text-white p-1"

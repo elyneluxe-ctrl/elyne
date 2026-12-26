@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true
   },
-  title: "ELYNE LUXE | Heritage Meets Modern Elegance | Premium Emirati Thobes",
+  title: "Premium Emirati Kandura & Thobes UAE | Elyne Luxe",
   description:
-    "Discover ELYNE LUXE - A Signature of Elegance. Luxury Emirati Thobes for Men & Boys crafted with traditional tailoring, Zibda fabrics, and contemporary sophistication.",
+    "Shop premium Emirati Kanduras and Thobes for men and boys at Elyne Luxe. Discover refined tailoring, quality fabrics and timeless UAE fashion.",
   keywords: [
     "Elyne Luxe",
     "Emirati Thobe",
@@ -90,6 +90,30 @@ export default function RootLayout({
     >
       <head>
         <link rel="preload" href="/videos/elyne-hero-desktop.mp4" as="video" type="video/mp4" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  name: "ELYNE LUXE",
+                  url: "https://elyneluxe.com",
+                  logo: "https://elyneluxe.com/icon-512.png",
+                  sameAs: [
+                    "https://www.instagram.com/elyne__luxe"
+                  ]
+                },
+                {
+                  "@type": "WebSite",
+                  name: "ELYNE LUXE",
+                  url: "https://elyneluxe.com"
+                }
+              ]
+            })
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-[#F9F5EF] text-[#1F2A24] antialiased selection:bg-[#1F2A24] selection:text-[#F9F5EF]">
         <CartProvider>

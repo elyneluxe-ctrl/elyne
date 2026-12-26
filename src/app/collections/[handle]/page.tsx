@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import CollectionClient from "./CollectionClient";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -26,6 +27,44 @@ const KNOWN_COLLECTIONS = [
 
 export function generateStaticParams() {
   return KNOWN_COLLECTIONS.map((handle) => ({ handle }));
+}
+
+const COLLECTION_SEO: Record<string, { title: string; description: string }> = {
+  men: {
+    title: "Men's Kandura & Thobes Online UAE | Elyne Luxe",
+    description: "Explore premium Kanduras & Thobes for men crafted with refined Zibda and Japanese fabrics in the UAE.",
+  },
+  boys: {
+    title: "Boys' Kandura & Kids' Thobes UAE | Elyne Luxe",
+    description: "Shop premium Boys' Kanduras and Kids' Thobes designed for comfort and timeless Emirati elegance.",
+  },
+  "kids-thobes": {
+    title: "Boys' Kandura & Kids' Thobes UAE | Elyne Luxe",
+    description: "Shop premium Boys' Kanduras and Kids' Thobes designed for comfort and timeless Emirati elegance.",
+  },
+  "best-sellers": {
+    title: "Best Selling Kanduras & Thobes | Elyne Luxe",
+    description: "Discover our best selling Emirati Kanduras and Thobes preferred across the UAE.",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ handle: string }>;
+}): Promise<Metadata> {
+  const { handle } = await params;
+  const seo = COLLECTION_SEO[handle];
+  const label = handle.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return {
+    title: seo?.title || `${label} | Elyne Luxe UAE`,
+    description:
+      seo?.description ||
+      `Shop ${label} at Elyne Luxe. Premium Emirati Kanduras, Thobes, and accessories in the UAE.`,
+    alternates: {
+      canonical: `/collections/${handle}`,
+    },
+  };
 }
 
 async function CollectionContent({
