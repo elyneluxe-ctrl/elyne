@@ -404,7 +404,9 @@ export default function ProductDetailClient({
             <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#B99A65] block mb-2">
               {product.title.toLowerCase().includes("moroccan")
                 ? isRtl ? "الفخامة المغربية الأصيلة" : "MOROCCAN TRADITIONAL LUXURY"
-                : isRtl ? "الزبدة الفاخرة" : "PREMIUM ZIBDA"}
+                : product.title.toLowerCase().includes("emirati") && !product.title.toLowerCase().includes("zibda")
+                  ? isRtl ? "قماش ياباني فاخر" : "JAPANESE LUXURY MATERIAL"
+                  : isRtl ? "الزبدة الفاخرة" : "PREMIUM ZIBDA"}
             </span>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.1em] text-[#1F2A24] uppercase leading-tight mb-3">
               {product.title}
