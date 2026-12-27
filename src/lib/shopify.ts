@@ -558,6 +558,11 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     return getCollectionProducts("kids-thobes");
   }
 
+  // If "best-sellers" collection doesn't exist in Shopify, fetch live men's products
+  if (collectionHandle === "best-sellers") {
+    return getCollectionProducts("men");
+  }
+
   // If "men" or "headscarf" collection doesn't exist or is empty in Shopify, fetch all live products and filter
   if (collectionHandle === "men" || collectionHandle === "headscarf") {
     const allProductsQuery = `
