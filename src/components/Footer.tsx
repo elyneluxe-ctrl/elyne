@@ -161,6 +161,24 @@ export default function Footer() {
                   <InstagramIcon className="w-4 h-4" />
                 </a>
                 <a
+                  href="https://www.facebook.com/share/1ARehNpmy1/?mibextid=wwXIfr"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="ELYNE LUXE on Facebook"
+                  className="hover:text-[#B99A65] transition-colors p-1"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@elyneluxe?_r=1&_t=ZS-9CaBFqI0VO8"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="ELYNE LUXE on TikTok"
+                  className="hover:text-[#B99A65] transition-colors p-1"
+                >
+                  <TikTokIcon className="w-4 h-4" />
+                </a>
+                <a
                   href="https://wa.me/971509749780"
                   target="_blank"
                   rel="noreferrer"
