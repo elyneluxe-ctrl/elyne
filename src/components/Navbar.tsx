@@ -365,12 +365,6 @@ export default function Navbar() {
                         <Link href="/collections/kids-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
                           {t.megaMenu.kidsThobes}
                         </Link>
-                        <Link href="/collections/new-arrivals" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.newArrivals}
-                        </Link>
-                        <Link href="/collections/best-sellers" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.bestSellers}
-                        </Link>
                       </div>
                     )}
                   </div>
@@ -396,14 +390,11 @@ export default function Navbar() {
                         <Link href="/collections/modern-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
                           {t.megaMenu.modernThobes}
                         </Link>
-                        <Link href="/collections/thasbih-ring" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.thasbihRing}
+                        <Link href="/collections/japanese-luxury-edition" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
+                          {isRtl ? "الإصدار الياباني الفاخر" : "Japanese Luxury Edition"}
                         </Link>
-                        <Link href="/collections/new-arrivals" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.newArrivals}
-                        </Link>
-                        <Link href="/collections/best-sellers" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.bestSellers}
+                        <Link href="/collections/headscarf" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
+                          {isRtl ? "غترة وشماغ" : "Headscarf"}
                         </Link>
                       </div>
                     )}
