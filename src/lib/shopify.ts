@@ -858,8 +858,8 @@ export async function getProductByHandle(handle: string): Promise<Product | null
  */
 export async function getBestSellerProducts(): Promise<Product[]> {
   const bestSellers = await getCollectionProducts("best-sellers");
-  if (bestSellers.length > 0) return bestSellers;
-  return getCollectionProducts("men");
+  const list = bestSellers.length > 0 ? bestSellers : await getCollectionProducts("men");
+  return list.filter((p) => !`${p.title} ${p.handle}`.toLowerCase().includes("scarf"));
 }
 
 /**
