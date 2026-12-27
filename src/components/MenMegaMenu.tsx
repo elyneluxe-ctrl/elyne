@@ -32,6 +32,14 @@ export default function MenMegaMenu({ onClose }: MenMegaMenuProps) {
       links: [
         { name: t.megaMenu.halfSleeveThobes, href: "/collections/half-sleeve-thobes" }
       ]
+    },
+    {
+      title: isRtl ? "التشكيلات المتميزة" : "SIGNATURE COLLECTIONS",
+      links: [
+        { name: t.megaMenu.premiumThobes, href: "/collections/premium-thobes" },
+        { name: t.megaMenu.modernThobes, href: "/collections/modern-thobes" },
+        { name: isRtl ? "الإصدار الياباني الفاخر" : "Japanese Luxury Edition", href: "/collections/japanese-luxury-edition" }
+      ]
     }
   ];
 
@@ -45,7 +53,7 @@ export default function MenMegaMenu({ onClose }: MenMegaMenuProps) {
       onMouseLeave={onClose}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 lg:gap-12">
           {columns.map((col) => (
             <div key={col.title} className="flex flex-col space-y-5">
               <h4 className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#1F2A24]/60 border-b border-[#D6CEBE]/60 pb-3">

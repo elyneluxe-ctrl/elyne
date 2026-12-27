@@ -343,6 +343,15 @@ export default function Navbar() {
                         <Link href="/collections/half-sleeve-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
                           {t.megaMenu.halfSleeveThobes}
                         </Link>
+                        <Link href="/collections/premium-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
+                          {t.megaMenu.premiumThobes}
+                        </Link>
+                        <Link href="/collections/modern-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
+                          {t.megaMenu.modernThobes}
+                        </Link>
+                        <Link href="/collections/japanese-luxury-edition" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
+                          {isRtl ? "الإصدار الياباني الفاخر" : "Japanese Luxury Edition"}
+                        </Link>
                       </div>
                     )}
                   </div>
@@ -384,15 +393,6 @@ export default function Navbar() {
                     </button>
                     {mobileExpanded["collections"] && (
                       <div className="px-4 py-2 space-y-3 text-xs text-[#F9F5EF]/80 font-light border-l rtl:border-l-0 rtl:border-r border-[#B99A65]/30 my-2">
-                        <Link href="/collections/premium-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.premiumThobes}
-                        </Link>
-                        <Link href="/collections/modern-thobes" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {t.megaMenu.modernThobes}
-                        </Link>
-                        <Link href="/collections/japanese-luxury-edition" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
-                          {isRtl ? "الإصدار الياباني الفاخر" : "Japanese Luxury Edition"}
-                        </Link>
                         <Link href="/collections/headscarf" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
                           {isRtl ? "غترة وشماغ" : "Headscarf"}
                         </Link>
