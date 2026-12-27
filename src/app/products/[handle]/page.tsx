@@ -78,14 +78,6 @@ async function ProductDetailContent({
           availability: initialProduct.availableForSale
             ? "https://schema.org/InStock"
             : "https://schema.org/OutOfStock",
-          hasMerchantReturnPolicy: {
-            "@type": "MerchantReturnPolicy",
-            applicableCountry: "AE",
-            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-            merchantReturnDays: 3,
-            refundType: "https://schema.org/FullRefund",
-            merchantReturnLink: `${SITE_URL}/returns`,
-          },
           shippingDetails: {
             "@type": "OfferShippingDetails",
             shippingDestination: {
