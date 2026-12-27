@@ -14,6 +14,8 @@ import {
   Truck,
   RotateCcw,
   Sparkles,
+  Gem,
+  ShieldCheck,
   ChevronRight,
   ChevronLeft,
   Plus,
@@ -608,16 +610,16 @@ export default function ProductDetailClient({
             {/* Luxury Complimentary Services */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 py-4 border-y border-[#E6E0D3] text-[11px] text-[#5A605C] mb-8">
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                <Truck className="w-4 h-4 text-[#B99A65] shrink-0" />
-                <span>{isRtl ? "توصيل سريع مجاني لكافة الإمارات" : "Complimentary UAE Delivery"}</span>
+                <Gem className="w-4 h-4 text-[#B99A65] shrink-0" />
+                <span>{isRtl ? "جودة استثنائية" : "Exceptional Quality"}</span>
               </div>
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
                 <Sparkles className="w-4 h-4 text-[#B99A65] shrink-0" />
-                <span>{isRtl ? "علبة إهداء فاخرة متضمنة" : "Luxury Gift Box Included"}</span>
+                <span>{isRtl ? "أناقة خالدة" : "Timeless Elegance"}</span>
               </div>
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                <RotateCcw className="w-4 h-4 text-[#B99A65] shrink-0" />
-                <span>{isRtl ? "استبدال واسترجاع مجاني" : "Complimentary Exchanges"}</span>
+                <ShieldCheck className="w-4 h-4 text-[#B99A65] shrink-0" />
+                <span>{isRtl ? "دفع آمن ومشفر" : "Secure Checkout"}</span>
               </div>
             </div>
 
