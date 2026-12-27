@@ -55,6 +55,7 @@ export async function generateMetadata({
   params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
   const { handle } = await params;
+  const products = await getCollectionProducts(handle);
   const seo = COLLECTION_SEO[handle];
   const label = handle.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
@@ -65,6 +66,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `/collections/${handle}`,
     },
+    ...(products.length === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
