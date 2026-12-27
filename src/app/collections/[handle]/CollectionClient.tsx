@@ -172,6 +172,12 @@ export default function CollectionClient({
       list.sort((a, b) => parseFloat(a.price.amount) - parseFloat(b.price.amount));
     } else if (sortBy === "price-desc") {
       list.sort((a, b) => parseFloat(b.price.amount) - parseFloat(a.price.amount));
+    } else {
+      list.sort((a, b) => {
+        const aIsScarf = `${a.title} ${a.handle}`.toLowerCase().includes("scarf") ? 1 : 0;
+        const bIsScarf = `${b.title} ${b.handle}`.toLowerCase().includes("scarf") ? 1 : 0;
+        return aIsScarf - bIsScarf;
+      });
     }
     return list;
   }, [allProducts, sortBy]);
