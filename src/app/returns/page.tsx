@@ -3,8 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Returns & Exchanges | Elyne Luxe UAE",
-  description: "14-day return and size exchange policy on standard-size Elyne Luxe garments.",
+  title: "Exchange Policy | Elyne Luxe UAE",
+  description: "3-day size exchange policy on unworn, unwashed, unaltered Elyne Luxe garments.",
   alternates: { canonical: "/returns" },
 };
 
@@ -17,31 +17,39 @@ export default function ReturnsPage() {
           CLIENT CARE
         </span>
         <h1 className="text-2xl sm:text-4xl font-semibold tracking-[0.14em] uppercase mb-8">
-          RETURNS & EXCHANGES
+          EXCHANGE POLICY
         </h1>
         <div className="space-y-6 text-xs sm:text-sm leading-relaxed text-[#5A605C] bg-white border border-[#E5DFD4] p-6 sm:p-10">
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#1F2A24] mb-2">
-              14-DAY EXCHANGE & RETURN WINDOW
+              3-DAY EXCHANGE WINDOW
             </h2>
             <p>
-              We offer returns and size exchanges within 14 days of delivery on all standard-size garments. Items must be unworn, unwashed, unaltered, and returned in their original packaging with all tags attached.
+              We offer size exchanges within 3 days of delivery. Items must be unworn, unwashed, unaltered, and in their original packaging with all tags attached.
             </p>
           </div>
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#1F2A24] mb-2">
-              HOW TO REQUEST A RETURN
+              HOW TO REQUEST AN EXCHANGE
             </h2>
             <p>
-              To initiate a return or size exchange, please contact our concierge team via WhatsApp or the Contact page with your order number and preferred replacement size.
+              To request an exchange, please contact our concierge team via WhatsApp or the Contact page with your order number and preferred replacement size.
             </p>
           </div>
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#1F2A24] mb-2">
-              REFUND PROCESSING
+              EXCHANGE CONDITIONS
             </h2>
             <p>
-              Once your returned piece is received and inspected, refunds are processed back to your original payment method within 5–7 business days.
+              Items showing signs of wear, stains, damage caused by the customer, or alterations will not be accepted for exchange. All exchanges are subject to inspection and stock availability.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#1F2A24] mb-2">
+              NO RETURNS OR REFUNDS
+            </h2>
+            <p>
+              We follow an exchange-only policy. Returns and refunds are not accepted for change-of-mind purchases, except where required under applicable UAE consumer protection laws.
             </p>
           </div>
         </div>
