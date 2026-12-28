@@ -299,8 +299,25 @@ export default function ProductDetailClient({
             {isRtl ? "الرئيسية" : "HOME"}
           </Link>
           <ChevronRight className="w-3 h-3 text-[#B0A795] rtl:rotate-180" />
-          <Link href="/collections/emirati-thobes" className="hover:text-[#1F2A24] transition-colors">
-            {t.nav.collections}
+          <Link
+            href={
+              /boy|kid/i.test(`${product.title} ${product.handle}`)
+                ? "/collections/kids-thobes"
+                : /moroccan/i.test(`${product.title} ${product.handle}`)
+                  ? "/collections/moroccan-thobes"
+                  : /scarf/i.test(`${product.title} ${product.handle}`)
+                    ? "/collections/headscarf"
+                    : "/collections/men"
+            }
+            className="hover:text-[#1F2A24] transition-colors"
+          >
+            {/boy|kid/i.test(`${product.title} ${product.handle}`)
+              ? isRtl ? "تشكيلة الأولاد" : "BOYS"
+              : /moroccan/i.test(`${product.title} ${product.handle}`)
+                ? isRtl ? "الكنادير المغربية" : "MOROCCAN THOBES"
+                : /scarf/i.test(`${product.title} ${product.handle}`)
+                  ? isRtl ? "غترة وشماغ" : "HEADSCARF"
+                  : isRtl ? "تشكيلة الرجال" : "MEN"}
           </Link>
           <ChevronRight className="w-3 h-3 text-[#B0A795] rtl:rotate-180" />
           <span className="text-[#1F2A24] font-medium truncate max-w-[200px] sm:max-w-none">
