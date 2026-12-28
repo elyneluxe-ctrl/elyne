@@ -191,10 +191,10 @@ export default function ContactPage() {
                         : "General inquiries and bespoke requests."}
                     </p>
                     <a
-                      href="mailto:concierge@elyneluxe.ae"
+                      href="mailto:elyneluxe@gmail.com"
                       className="text-xs font-medium tracking-wide text-[#1F2A24] hover:text-[#B99A65] transition-colors block"
                     >
-                      concierge@elyneluxe.ae
+                      elyneluxe@gmail.com
                     </a>
                   </div>
                 </div>
