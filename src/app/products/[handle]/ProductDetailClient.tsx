@@ -669,6 +669,12 @@ export default function ProductDetailClient({
                         <p>• {isRtl ? "أرقى تشكيلاتنا مع ياقة إماراتية متقنة وأزرار صدفية أصلية." : "Our finest collection featuring hand-finished Emirati collar and reinforced button loops."}</p>
                         <p>• {isRtl ? "انسيابية مسامية مصممة لأجواء الخليج والمناسبات الرسمية." : "Crisp, breathable drape engineered for the UAE climate and formal occasions."}</p>
                       </>
+                    ) : product.description?.toLowerCase().includes("barbie") || product.title.toLowerCase().includes("moroccan") ? (
+                      <>
+                        <p>• {isRtl ? "قماش باربي الفاخر لراحة وتهوية مثالية." : "Premium Barbie material for breathable comfort."}</p>
+                        <p>• {isRtl ? "تطريز وتفاصيل مغربية متقنة بحرفية عالية." : "Hand-finished tailoring and refined traditional detailing."}</p>
+                        <p>• {isRtl ? "انسيابية مريحة مثالية لأجواء الخليج والمناسبات." : "Smooth, comfortable drape engineered for UAE climate and occasions."}</p>
+                      </>
                     ) : (
                       <>
                         <p>• {isRtl ? "أقمشة الزبدة الفاخرة تمنحك برودة وانسيابية مريحة." : "Premium Zibda high-twist spun fabric for breathable comfort."}</p>
