@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import ProductDetailClient from "./ProductDetailClient";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -46,6 +47,7 @@ async function ProductDetailContent({
 }: {
   params: Promise<{ handle: string }>;
 }) {
+  await connection();
   const { handle } = await params;
   const initialProduct = await getProductByHandle(handle);
   if (!initialProduct) {
