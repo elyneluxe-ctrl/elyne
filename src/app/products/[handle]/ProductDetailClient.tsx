@@ -689,7 +689,7 @@ export default function ProductDetailClient({
                       </>
                     ) : product.description?.toLowerCase().includes("barbie") || product.title.toLowerCase().includes("moroccan") ? (
                       <>
-                        <p>• {isRtl ? "قماش ناعم فاخر لراحة وتهوية مثالية." : "Premium soft fabric for breathable comfort."}</p>
+                        <p>• {isRtl ? "قماش باربي الفاخر لراحة وتهوية مثالية." : "Premium Barbie material for breathable comfort."}</p>
                         <p>• {isRtl ? "تطريز وتفاصيل مغربية متقنة بحرفية عالية." : "Hand-finished tailoring and refined traditional detailing."}</p>
                         <p>• {isRtl ? "انسيابية مريحة مثالية لأجواء الخليج والمناسبات." : "Smooth, comfortable drape engineered for UAE climate and occasions."}</p>
                       </>
