@@ -532,6 +532,22 @@ export default function ProductDetailClient({
               </div>
             ) : null}
 
+            {/* Fallback Size Chart link when product has no size options */}
+            {!product.options?.some((o) => o.name.toLowerCase().includes("size") || o.name.toLowerCase().includes("length")) &&
+              (!product.availableSizes || product.availableSizes.length === 0) &&
+              !product.title.toLowerCase().includes("scarf") && (
+                <div className="mb-4">
+                  <button
+                    type="button"
+                    onClick={() => setIsSizeChartOpen(true)}
+                    className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-[11px] font-semibold tracking-[0.12em] uppercase text-[#B99A65] hover:text-[#1F2A24] transition-colors cursor-pointer"
+                  >
+                    <Ruler className="w-3.5 h-3.5" />
+                    <span>{isRtl ? "دليل المقاسات" : "SIZE CHART"}</span>
+                  </button>
+                </div>
+              )}
+
             {/* Quantity Selector & Add to Bag Buttons */}
             {/* Live Inventory Stock Urgency or Out of Stock Notice */}
             {!isAvailableForSale ? (
