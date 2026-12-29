@@ -339,8 +339,8 @@ export default function ProductDetailClient({
                     key={img.url + i}
                     onClick={() => setActiveImageIndex(i)}
                     className={`relative w-20 h-24 sm:w-22 sm:h-28 bg-[#EFE9DF] overflow-hidden border transition-all shrink-0 group ${activeImageIndex === i
-                        ? "border-[#B99A65] ring-2 ring-[#B99A65] shadow-sm"
-                        : "border-[#DCD5C7] opacity-70 hover:opacity-100 hover:border-[#1F2A24]"
+                      ? "border-[#B99A65] ring-2 ring-[#B99A65] shadow-sm"
+                      : "border-[#DCD5C7] opacity-70 hover:opacity-100 hover:border-[#1F2A24]"
                       }`}
                     aria-label={`View angle ${i + 1}`}
                   >
@@ -485,8 +485,8 @@ export default function ProductDetailClient({
                                 }
                               }}
                               className={`px-4 py-2.5 text-xs tracking-wider font-medium border transition-all ${isSelected
-                                  ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24] shadow-sm"
-                                  : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
+                                ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24] shadow-sm"
+                                : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
                                 }`}
                             >
                               {val}
@@ -521,8 +521,8 @@ export default function ProductDetailClient({
                       key={size}
                       onClick={() => setSelectedSize(size)}
                       className={`py-3 text-xs tracking-wider font-medium border transition-all ${selectedSize === size
-                          ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24] shadow-sm"
-                          : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
+                        ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24] shadow-sm"
+                        : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
                         }`}
                     >
                       {size}
@@ -695,7 +695,7 @@ export default function ProductDetailClient({
                       </>
                     ) : (
                       <>
-                        <p>• {isRtl ? "أقمشة الزبدة الفاخرة تمنحك برودة وانسيابية مريحة." : "Premium Zibda high-twist spun fabric for breathable comfort."}</p>
+                        <p>• {isRtl ? "قماش ناعم فاخر تمنحك برودة وانسيابية مريحة." : "Premium soft fabric for breathable comfort."}</p>
                         <p>• {isRtl ? "ياقة إماراتية مقواة بحرفية يدوية وأزرار صدفية أصلية." : "Hand-finished Emirati collar and reinforced button loops."}</p>
                         <p>• {isRtl ? "مقاومة للتجعد ومصممة لأجواء الخليج والمناسبات الرسمية." : "Wrinkle-resistant drape engineered for UAE climate and formal occasions."}</p>
                       </>
@@ -770,8 +770,8 @@ export default function ProductDetailClient({
                     window.scrollTo({ top: 180, behavior: "smooth" });
                   }}
                   className={`group cursor-pointer flex flex-col bg-white border transition-all duration-300 overflow-hidden ${activeImageIndex === i
-                      ? "border-[#B99A65] ring-2 ring-[#B99A65]/40 shadow-md"
-                      : "border-[#E5DFD4] hover:border-[#B99A65]"
+                    ? "border-[#B99A65] ring-2 ring-[#B99A65]/40 shadow-md"
+                    : "border-[#E5DFD4] hover:border-[#B99A65]"
                     }`}
                 >
                   <div className="relative aspect-[3/4] w-full bg-[#EFE9DF] overflow-hidden">
