@@ -693,6 +693,12 @@ export default function ProductDetailClient({
                         <p>• {isRtl ? "تطريز وتفاصيل مغربية متقنة بحرفية عالية." : "Hand-finished tailoring and refined traditional detailing."}</p>
                         <p>• {isRtl ? "انسيابية مريحة مثالية لأجواء الخليج والمناسبات." : "Smooth, comfortable drape engineered for UAE climate and occasions."}</p>
                       </>
+                    ) : product.title.toLowerCase().includes("cotton") || product.title.toLowerCase().includes("check") || product.description?.toLowerCase().includes("cotton") ? (
+                      <>
+                        <p>• {isRtl ? "قماش قطني فاخر لراحة وتهوية مثالية." : "Premium cotton material for breathable comfort."}</p>
+                        <p>• {isRtl ? "ياقة إماراتية مقواة بحرفية يدوية وأزرار صدفية أصلية." : "Hand-finished Emirati collar and reinforced button loops."}</p>
+                        <p>• {isRtl ? "مقاومة للتجعد ومصممة لأجواء الخليج والمناسبات الرسمية." : "Wrinkle-resistant drape engineered for UAE climate and formal occasions."}</p>
+                      </>
                     ) : (
                       <>
                         <p>• {isRtl ? "قماش ناعم فاخر تمنحك برودة وانسيابية مريحة." : "Premium soft fabric for breathable comfort."}</p>
