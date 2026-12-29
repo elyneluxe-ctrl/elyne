@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import { getProductByHandle, MOCK_PRODUCTS, MOCK_KIDS_PRODUCTS } from "@/lib/shopify";
 import { SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   const all = [...MOCK_PRODUCTS, ...MOCK_KIDS_PRODUCTS];
   return all.map((p) => ({
