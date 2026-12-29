@@ -663,7 +663,9 @@ export default function ProductDetailClient({
                         <p>• {isRtl ? "نقوش منسوجة بحرفية عالية مع حواف متقنة." : "Artisanal woven patterns with traditional finished edges."}</p>
                         <p>• {isRtl ? "انسيابية خفيفة مثالية للاستخدام اليومي والمناسبات." : "Lightweight drape ideal for everyday and occasion wear."}</p>
                       </>
-                    ) : product.title.toLowerCase().includes("emirati") && !product.title.toLowerCase().includes("zibda") ? (
+                    ) : product.title.toLowerCase().includes("emirati") &&
+                      !product.title.toLowerCase().includes("zibda") &&
+                      !product.description?.toLowerCase().includes("zibda") ? (
                       <>
                         <p>• {isRtl ? "قماش ياباني مقاوم للتجعد لأناقة متواصلة طوال اليوم." : "Wrinkle-free Japanese fabric crafted for effortless all-day elegance."}</p>
                         <p>• {isRtl ? "أرقى تشكيلاتنا مع ياقة إماراتية متقنة وأزرار صدفية أصلية." : "Our finest collection featuring hand-finished Emirati collar and reinforced button loops."}</p>
