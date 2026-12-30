@@ -179,6 +179,16 @@ export default function ProductDetailClient({
       );
       if (colorMatchIndex !== -1) {
         setActiveImageIndex(colorMatchIndex);
+        return;
+      }
+
+      // 3. Fallback: match by color option index when gallery images correspond to colors
+      const colorOpt = product.options?.find((o) => ["color", "colour"].includes(o.name.toLowerCase()));
+      if (colorOpt) {
+        const colorIdx = colorOpt.values.findIndex((v) => v.toLowerCase() === selectedColor);
+        if (colorIdx !== -1 && colorIdx < product.images.length) {
+          setActiveImageIndex(colorIdx);
+        }
       }
     }
   }, [currentVariant, product, selectedOptions]);
