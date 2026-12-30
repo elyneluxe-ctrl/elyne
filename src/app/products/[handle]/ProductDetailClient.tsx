@@ -673,7 +673,14 @@ export default function ProductDetailClient({
                 </button>
                 {activeAccordion === "fabric" && (
                   <div className="pt-2 text-xs text-[#5A605C] font-light space-y-1.5 leading-relaxed">
-                    {product.title.toLowerCase().includes("scarf") || product.handle.toLowerCase().includes("scarf") ? (
+                    {product.title.toLowerCase().includes("father") || product.handle.toLowerCase().includes("father") ? (
+                      <>
+                        <p>• {isRtl ? "القماش: قماش الزبدة الفاخر" : "Fabric: Premium Zibda Material"}</p>
+                        <p>• {isRtl ? "أزرار ذهبية أنيقة" : "Elegant gold-tone buttons"}</p>
+                        <p>• {isRtl ? "تفاصيل معدنية مميزة على الياقة والجيب" : "Signature metallic collar and pocket detailing"}</p>
+                        <p>• {isRtl ? "تصميم متناسق للأب والابن" : "Coordinated Father & Son design"}</p>
+                      </>
+                    ) : product.title.toLowerCase().includes("scarf") || product.handle.toLowerCase().includes("scarf") ? (
                       <>
                         <p>• {isRtl ? "نسيج قطني فاخر ١٠٠٪ مسامي لراحة طوال اليوم." : "100% breathable premium cotton weave for all-day comfort."}</p>
                         <p>• {isRtl ? "نقوش منسوجة بحرفية عالية مع حواف متقنة." : "Artisanal woven patterns with traditional finished edges."}</p>
