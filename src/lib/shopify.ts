@@ -744,7 +744,7 @@ export async function getProductByHandle(handle: string): Promise<Product | null
             }
           }
         }
-        variants(first: 50) {
+        variants(first: 250) {
           edges {
             node {
               id
