@@ -393,6 +393,9 @@ export default function Navbar() {
                     </button>
                     {mobileExpanded["collections"] && (
                       <div className="px-4 py-2 space-y-3 text-xs text-[#F9F5EF]/80 font-light border-l rtl:border-l-0 rtl:border-r border-[#B99A65]/30 my-2">
+                        <Link href="/collections/father-and-son" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
+                          {isRtl ? "تشكيلة الأب والابن" : "Father & Son Collection"}
+                        </Link>
                         <Link href="/collections/headscarf" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#B99A65]">
                           {isRtl ? "غترة وشماغ" : "Headscarf"}
                         </Link>
