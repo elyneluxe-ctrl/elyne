@@ -49,7 +49,7 @@ export default function CollectionCards() {
         : "Coordinated Emirati elegance crafted for timeless moments together.",
       cta: isRtl ? "اكتشف التشكيلة" : "EXPLORE COLLECTION",
       href: "/collections/father-and-son",
-      image: "/images/campaign-banner-hq.jpg",
+      image: "/images/collection-father-son-luxury.jpg",
       alt: "Luxury Father and Son Emirati Thobe Collection"
     }
   ];
