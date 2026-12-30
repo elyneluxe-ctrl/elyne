@@ -119,7 +119,11 @@ export default function CollectionCards() {
                     fill
                     sizes="(max-width: 768px) 75vw, 50vw"
                     priority={idx === 0}
-                    className="object-cover object-center transform scale-100 group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+                    className={`object-cover transform transition-transform duration-700 ease-out ${
+                      item.id === "collection-father-son"
+                        ? "object-[center_20%] scale-[1.12] group-hover:scale-[1.16]"
+                        : "object-center scale-100 group-hover:scale-[1.04]"
+                    }`}
                   />
 
                   {/* Multi-stage Luxury Gradient */}
