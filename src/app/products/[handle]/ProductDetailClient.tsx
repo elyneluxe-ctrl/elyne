@@ -687,6 +687,12 @@ export default function ProductDetailClient({
                         <p>• {isRtl ? "أرقى تشكيلاتنا مع ياقة إماراتية متقنة وأزرار صدفية أصلية." : "Our finest collection featuring hand-finished Emirati collar and reinforced button loops."}</p>
                         <p>• {isRtl ? "انسيابية مسامية مصممة لأجواء الخليج والمناسبات الرسمية." : "Crisp, breathable drape engineered for the UAE climate and formal occasions."}</p>
                       </>
+                    ) : product.title.toLowerCase().includes("zibda") || product.description?.toLowerCase().includes("zibda") ? (
+                      <>
+                        <p>• {isRtl ? "أقمشة الزبدة الفاخرة تمنحك برودة وانسيابية مريحة." : "Premium Zibda material for breathable comfort."}</p>
+                        <p>• {isRtl ? "ياقة إماراتية مقواة بحرفية يدوية وأزرار صدفية أصلية." : "Hand-finished Emirati collar and reinforced button loops."}</p>
+                        <p>• {isRtl ? "مقاومة للتجعد ومصممة لأجواء الخليج والمناسبات الرسمية." : "Wrinkle-resistant drape engineered for UAE climate and formal occasions."}</p>
+                      </>
                     ) : product.title.toLowerCase().includes("embroidered") || product.title.toLowerCase().includes("striped") ? (
                       <>
                         <p>• {isRtl ? "قماش ناعم فاخر لراحة وتهوية مثالية." : "Premium soft fabric for breathable comfort."}</p>
