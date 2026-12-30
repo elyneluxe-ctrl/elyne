@@ -687,7 +687,7 @@ export default function ProductDetailClient({
                         <p>• {isRtl ? "أرقى تشكيلاتنا مع ياقة إماراتية متقنة وأزرار صدفية أصلية." : "Our finest collection featuring hand-finished Emirati collar and reinforced button loops."}</p>
                         <p>• {isRtl ? "انسيابية مسامية مصممة لأجواء الخليج والمناسبات الرسمية." : "Crisp, breathable drape engineered for the UAE climate and formal occasions."}</p>
                       </>
-                    ) : product.title.toLowerCase().includes("embroidered") ? (
+                    ) : product.title.toLowerCase().includes("embroidered") || product.title.toLowerCase().includes("striped") ? (
                       <>
                         <p>• {isRtl ? "قماش ناعم فاخر لراحة وتهوية مثالية." : "Premium soft fabric for breathable comfort."}</p>
                         <p>• {isRtl ? "تطريز وتفاصيل مغربية متقنة بحرفية عالية." : "Hand-finished tailoring and refined traditional detailing."}</p>
