@@ -509,10 +509,26 @@ export async function getCollectionProducts(collectionHandle: string): Promise<P
     } | null;
   }
 
-  const data = await shopifyFetch<CollectionResponse>({
+  let data = await shopifyFetch<CollectionResponse>({
     query,
     variables: { handle: collectionHandle }
   });
+
+  if (
+    collectionHandle === "father-and-son" &&
+    (!data?.collection?.products?.edges || data.collection.products.edges.length === 0)
+  ) {
+    for (const altHandle of ["father-son", "father-and-son-collection", "father-son-collection"]) {
+      const altData = await shopifyFetch<CollectionResponse>({
+        query,
+        variables: { handle: altHandle }
+      });
+      if (altData?.collection?.products?.edges && altData.collection.products.edges.length > 0) {
+        data = altData;
+        break;
+      }
+    }
+  }
 
   if (data?.collection?.products?.edges && data.collection.products.edges.length > 0) {
     return data.collection.products.edges.map(({ node }) => ({
