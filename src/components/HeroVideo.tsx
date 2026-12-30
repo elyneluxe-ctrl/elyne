@@ -105,7 +105,7 @@ export default function HeroVideo() {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
             className="flex items-center space-x-2.5 rtl:space-x-reverse mb-2 sm:mb-4"
           >
             <div className="w-6 h-3.5 sm:w-8 sm:h-4 relative opacity-90">
@@ -125,7 +125,7 @@ export default function HeroVideo() {
           <motion.h1
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="text-[26px] xs:text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-medium leading-[1.18] sm:leading-[1.08] tracking-[0.1em] sm:tracking-[0.14em] text-[#F9F5EF] uppercase mb-2.5 sm:mb-6 drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]"
           >
             {t.hero.headlinePart1}
@@ -137,7 +137,7 @@ export default function HeroVideo() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
             className="text-[11px] sm:text-sm md:text-base font-light tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#F9F5EF]/90 mb-6 sm:mb-10 max-w-md leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
           >
             {t.hero.tagline}
@@ -147,7 +147,7 @@ export default function HeroVideo() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
           >
             <a
               href="#best-sellers"
@@ -164,7 +164,7 @@ export default function HeroVideo() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
         className="hidden md:flex absolute bottom-6 sm:bottom-10 left-6 sm:left-10 lg:left-14 rtl:left-auto rtl:right-6 rtl:sm:right-10 rtl:lg:right-14 z-10 flex-col items-start rtl:items-end text-[#F9F5EF]/70 select-none"
       >
         <div className="w-[1px] h-10 bg-gradient-to-b from-transparent via-[#F9F5EF]/50 to-[#F9F5EF] mb-2 animate-pulse" />
