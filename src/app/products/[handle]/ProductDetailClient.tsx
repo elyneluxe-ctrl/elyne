@@ -64,6 +64,7 @@ export default function ProductDetailClient({
   const [isBuyingNow, setIsBuyingNow] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState<string | null>("fabric");
   const [isSizeChartOpen, setIsSizeChartOpen] = useState(false);
+  const [sizeChartTab, setSizeChartTab] = useState<"men" | "kids">("men");
 
   useEffect(() => {
     async function loadProduct() {
@@ -462,7 +463,19 @@ export default function ProductDetailClient({
                         {isSizeOption && (
                           <button
                             type="button"
-                            onClick={() => setIsSizeChartOpen(true)}
+                            onClick={() => {
+                              const isSonOpt = /son|boy|kid/i.test(option.name);
+                              const isFatherProduct = /father/i.test(`${product.title} ${product.handle}`);
+                              const isKidsProduct =
+                                !isFatherProduct &&
+                                (/boy|kid/i.test(`${product.title} ${product.handle}`) ||
+                                  product.options?.some((o) =>
+                                    o.values.some((v) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(v.trim()))
+                                  ) ||
+                                  product.availableSizes?.some((s) => /\b(34|36|38|40|42|44|46|48|50)\b/.test(s)));
+                              setSizeChartTab(isSonOpt || isKidsProduct ? "kids" : "men");
+                              setIsSizeChartOpen(true);
+                            }}
                             className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-[11px] font-semibold tracking-[0.12em] uppercase text-[#B99A65] hover:text-[#1F2A24] transition-colors cursor-pointer"
                           >
                             <Ruler className="w-3.5 h-3.5" />
@@ -908,18 +921,7 @@ export default function ProductDetailClient({
           product.title.toLowerCase().includes("father") ||
           product.handle.toLowerCase().includes("father")
         }
-        defaultTab={
-          product.title.toLowerCase().includes("father") ||
-          product.handle.toLowerCase().includes("father")
-            ? "men"
-            : /boy|kid/i.test(`${product.title} ${product.handle}`) ||
-                product.options?.some((o) =>
-                  o.values.some((v) => ["34", "36", "38", "40", "42", "44", "46", "48", "50"].includes(v.trim()))
-                ) ||
-                product.availableSizes?.some((s) => /\b(34|36|38|40|42|44|46|48|50)\b/.test(s))
-              ? "kids"
-              : "men"
-        }
+        defaultTab={sizeChartTab}
       />
     </main>
   );

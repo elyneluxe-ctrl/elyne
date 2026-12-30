@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Ruler } from "lucide-react";
 
 const MENS_ROWS = [
@@ -35,6 +35,10 @@ export default function SizeChartModal({
   allowSwitch?: boolean;
 }) {
   const [activeTab, setActiveTab] = useState<"men" | "kids">(defaultTab);
+
+  useEffect(() => {
+    setActiveTab(defaultTab);
+  }, [defaultTab, isOpen]);
 
   if (!isOpen) return null;
 
