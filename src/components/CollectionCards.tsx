@@ -38,6 +38,19 @@ export default function CollectionCards() {
       href: "/collections/kids-thobes",
       image: "/images/collection-boys-luxury.jpg",
       alt: "Luxury Boys' Emirati Thobe Collection"
+    },
+    {
+      id: "collection-father-son",
+      badge: isRtl ? "تشكيلة العائلة" : "FAMILY EDITION",
+      eyebrow: isRtl ? "إرث مشترك" : "SHARED HERITAGE",
+      title: isRtl ? "الأب والابن" : "FATHER & SON",
+      description: isRtl
+        ? "تشكيلة متناغمة تجمع بين أناقة الأب وابنه في كل مناسبة."
+        : "Coordinated Emirati elegance crafted for timeless moments together.",
+      cta: isRtl ? "اكتشف التشكيلة" : "EXPLORE COLLECTION",
+      href: "/collections/father-and-son",
+      image: "/images/campaign-banner-hq.jpg",
+      alt: "Luxury Father and Son Emirati Thobe Collection"
     }
   ];
 
@@ -78,11 +91,11 @@ export default function CollectionCards() {
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Horizontal Swipe on Mobile (<md) | 2-Column Grid on Tablet/Desktop (>=md) */}
+        {/* Horizontal Swipe on Mobile (<md) | 3-Column Grid on Tablet/Desktop (>=md) */}
         <div
           ref={containerRef}
           onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-2 gap-3 sm:gap-8 lg:gap-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0 -mx-4 px-4 sm:-mx-10 sm:px-10 md:mx-0 md:px-0"
+          className="flex md:grid md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0 -mx-4 px-4 sm:-mx-10 sm:px-10 md:mx-0 md:px-0"
         >
           {collections.map((item, idx) => (
             <motion.div
