@@ -138,19 +138,19 @@ export default function ProductDetailClient({
     );
     const selectedColor = colorOptionKey ? selectedOptions[colorOptionKey]?.toLowerCase() : "";
 
-    // 1. Find image from currentVariant, or any variant sharing the same selected color
+    // 1. Find image from currentVariant (only if it matches selectedColor), or any variant sharing the same selected color
+    const matchesSelectedColor = (v: (typeof product.variants)[number]) =>
+      !selectedColor ||
+      v.selectedOptions?.some(
+        (o) =>
+          ["color", "colour"].includes(o.name.toLowerCase()) &&
+          o.value.toLowerCase() === selectedColor
+      );
+
     const variantWithImage =
-      (currentVariant?.image?.url ? currentVariant : null) ||
+      (currentVariant?.image?.url && matchesSelectedColor(currentVariant) ? currentVariant : null) ||
       (selectedColor
-        ? product.variants.find(
-          (v) =>
-            v.image?.url &&
-            v.selectedOptions?.some(
-              (o) =>
-                ["color", "colour"].includes(o.name.toLowerCase()) &&
-                o.value.toLowerCase() === selectedColor
-            )
-        )
+        ? product.variants.find((v) => v.image?.url && matchesSelectedColor(v))
         : null);
 
     if (variantWithImage?.image?.url) {
