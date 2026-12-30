@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import CollectionClient from "./CollectionClient";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,6 +20,7 @@ const KNOWN_COLLECTIONS = [
   "japanese-luxury-edition",
   "thasbih-ring",
   "headscarf",
+  "father-and-son",
   "men",
   "boys",
   "premium",
@@ -46,6 +48,10 @@ const COLLECTION_SEO: Record<string, { title: string; description: string }> = {
   "best-sellers": {
     title: "Best Selling Kanduras & Thobes | Elyne Luxe",
     description: "Discover our best selling Emirati Kanduras and Thobes preferred across the UAE.",
+  },
+  "father-and-son": {
+    title: "Father & Son Kandura Collection | Elyne Luxe UAE",
+    description: "Shop coordinated Father & Son Emirati Kanduras crafted for timeless family moments in the UAE.",
   },
 };
 
@@ -75,6 +81,7 @@ async function CollectionContent({
 }: {
   params: Promise<{ handle: string }>;
 }) {
+  await connection();
   const { handle } = await params;
   const initialProducts = await getCollectionProducts(handle);
   if (!KNOWN_COLLECTIONS.includes(handle) && initialProducts.length === 0) {

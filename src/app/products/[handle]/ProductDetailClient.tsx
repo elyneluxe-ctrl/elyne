@@ -897,6 +897,10 @@ export default function ProductDetailClient({
       <SizeChartModal
         isOpen={isSizeChartOpen}
         onClose={() => setIsSizeChartOpen(false)}
+        allowSwitch={
+          product.title.toLowerCase().includes("father") ||
+          product.handle.toLowerCase().includes("father")
+        }
         defaultTab={
           /boy|kid/i.test(`${product.title} ${product.handle}`) ||
             product.options?.some((o) =>

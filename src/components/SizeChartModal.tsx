@@ -27,14 +27,18 @@ export default function SizeChartModal({
   isOpen,
   onClose,
   defaultTab = "men",
+  allowSwitch = false,
 }: {
   isOpen: boolean;
   onClose: () => void;
   defaultTab?: "men" | "kids";
+  allowSwitch?: boolean;
 }) {
+  const [activeTab, setActiveTab] = useState<"men" | "kids">(defaultTab);
+
   if (!isOpen) return null;
 
-  const tab = defaultTab;
+  const tab = allowSwitch ? activeTab : defaultTab;
 
   return (
     <div
@@ -58,6 +62,32 @@ export default function SizeChartModal({
             <p className="text-[11px] text-[#5A605C] mt-1">
               Body height is in centimeters (cm). All garment measurements are in inches.
             </p>
+            {allowSwitch && (
+              <div className="flex items-center gap-2 mt-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("men")}
+                  className={`px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] border transition-colors ${
+                    tab === "men"
+                      ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24]"
+                      : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
+                  }`}
+                >
+                  Men&apos;s Size Chart
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("kids")}
+                  className={`px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] border transition-colors ${
+                    tab === "kids"
+                      ? "bg-[#1F2A24] text-[#F9F5EF] border-[#1F2A24]"
+                      : "bg-white text-[#1F2A24] border-[#DCD5C7] hover:border-[#1F2A24]"
+                  }`}
+                >
+                  Boys&apos; Size Chart
+                </button>
+              </div>
+            )}
           </div>
           <button
             type="button"
