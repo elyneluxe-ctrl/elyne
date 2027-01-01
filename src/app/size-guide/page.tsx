@@ -45,6 +45,12 @@ export default function SizeGuidePage() {
         <p className="text-xs sm:text-sm text-[#5A605C] mb-10">
           Body height is in centimeters (cm). All garment measurements are in inches.
         </p>
+        <h2 className="text-sm sm:text-base font-semibold tracking-[0.14em] uppercase mb-3">
+          HOW TO CHOOSE YOUR KANDURA SIZE
+        </h2>
+        <p className="text-xs sm:text-sm text-[#5A605C] leading-relaxed mb-10">
+          Kandura sizes are based mainly on your height. Men&apos;s sizes at ELYNE LUXE run from 54 to 62: size 54 suits a height of about 160-165 cm, 56 suits 165-170 cm, 58 suits 170-175 cm, 60 suits 175-180 cm and 62 suits 180-185 cm. Boys&apos; sizes run from 34 to 50, roughly ages 7 to 15; choose by your child&apos;s height first, then check chest and length in the charts below. If you are between two sizes, choose the larger size for a comfortable, traditional drape in the UAE heat.
+        </p>
 
         {/* Men's Size Chart */}
         <h2 className="text-sm sm:text-base font-semibold tracking-[0.14em] uppercase mb-4">
@@ -114,6 +120,14 @@ export default function SizeGuidePage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <h2 className="text-sm sm:text-base font-semibold tracking-[0.14em] uppercase mt-12 mb-4">
+          KANDURA SIZE FAQ
+        </h2>
+        <div className="space-y-4 text-xs sm:text-sm text-[#5A605C] leading-relaxed">
+          <p><strong className="text-[#1F2A24]">What kandura size should I buy for my height?</strong><br />160-165 cm = size 54, 165-170 cm = 56, 170-175 cm = 58, 175-180 cm = 60, 180-185 cm = 62. Check chest, sleeve and length in the men&apos;s chart for the best fit.</p>
+          <p><strong className="text-[#1F2A24]">What size kandura does my son need?</strong><br />Boys&apos; sizes 34-50 cover roughly ages 7-15. Choose by height: for example 116-122 cm is size 34 (about 7 years) and 146-152 cm is size 44 (about 12 years).</p>
+          <p><strong className="text-[#1F2A24]">I am between two sizes. Which should I choose?</strong><br />Choose the larger size. A kandura should drape comfortably, and the extra room is more comfortable in the UAE heat.</p>
         </div>
       </section>
       <Footer />
