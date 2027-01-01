@@ -126,6 +126,13 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
     descAr: "غتر وشماغات فاخرة منسوجة بعناية لتكمل أناقتك اليومية وفي المناسبات.",
     heroImage: "/images/campaign-banner-hq.jpg"
   },
+    "father-son-collection": {
+    titleEn: "FATHER & SON KANDURAS",
+    titleAr: "كنادير الأب والابن المتطابقة",
+    descEn: "Matching father and son kanduras, made to celebrate two generations in one elegant look. The ELYNE LUXE Father and Son collection pairs a men's Emirati kandura with a matching boys' kandura in premium Zibda fabric, with classic collarless necklines and traditional tassel detailing. Perfect for Eid, Friday prayers, family gatherings and photos. Father sizes 54 to 62, boys sizes 34 to 50.",
+    descAr: "كنادير متطابقة للأب والابن بمظهر أنيق واحد يجمع جيلين، بأقمشة الزبدة الفاخرة وتفاصيل الطربوش التراثي، مثالية للعيد وصلاة الجمعة والمناسبات العائلية.",
+    heroImage: "/images/boys-luxury-thobe.png"
+  },
   "best-sellers": {
     titleEn: "BEST SELLERS",
     titleAr: "الأكثر طلباً وتفضيلاً",
