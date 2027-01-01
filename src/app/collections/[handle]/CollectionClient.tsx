@@ -52,14 +52,14 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
   "kids-thobes": {
     titleEn: "KIDS THOBES",
     titleAr: "كنادير الأولاد والأطفال",
-    descEn: "Pure elegance crafted for young gentlemen with hypoallergenic breathable fabrics and comfortable movement.",
+    descEn: "Shop boys' kanduras and kids' thobes online in the UAE at ELYNE LUXE. Our boys' collection (sizes 34 to 50, roughly ages 7 to 15) uses soft, breathable fabrics with a comfortable fit for movement, school events, Friday prayers, Eid and family photos. Match with our Father and Son collection for a coordinated family look.",
     descAr: "كنادير فاخرة ومريحة للأولاد والفرسان الصغار بأقمشة ناعمة تلائم بهجة المناسبات.",
     heroImage: "/images/boys-luxury-thobe.png"
   },
   "emirati-thobes": {
     titleEn: "EMIRATI THOBES",
     titleAr: "الكنادير الإماراتية الأصيلة",
-    descEn: "Signature handcrafted silhouettes featuring clean single-needle plackets, authentic Tarboosh details, and Zibda Zibda textiles.",
+    descEn: "Discover authentic Emirati kanduras online in the UAE, crafted in premium Zibda fabric with clean single-needle plackets, classic collarless necklines and traditional tassel (tarboosh) detailing. ELYNE LUXE Emirati thobes are made for the UAE climate: light, breathable and elegant for daily wear, Friday prayers, Eid and family occasions. Sizes 54 to 62.",
     descAr: "كنادير إماراتية أصيلة مفصلة بحرفية يدوية مع تفاصيل الطربوش التراثي وأرقى أقمشة الالزبدة الزبدة.",
     heroImage: "/images/product-classic-white.webp"
   },
@@ -73,14 +73,14 @@ const COLLECTION_DATA: Record<string, CollectionMeta> = {
   "men": {
     titleEn: "MEN'S ATELIER",
     titleAr: "تشكيلة الرجال الفاخرة",
-    descEn: "Bespoke Emirati tailoring and refined luxury thobes crafted for distinguished gentlemen.",
+    descEn: "Shop premium men's kanduras and thobes online in the UAE at ELYNE LUXE. Our men's atelier brings together Emirati kanduras in premium Zibda fabric, Moroccan thobes, and modern tailored styles for everyday wear, Friday prayers, Eid, weddings and special occasions. Choose your size from our kandura size guide (54 to 62), pick your colour, and order online with secure checkout.",
     descAr: "خياطة إماراتية راقية وتصاميم مميزة صُممت لرواد الذوق الرفيع والحضور الاستثنائي.",
     heroImage: "/images/campaign-banner-hq.jpg"
   },
   "boys": {
     titleEn: "BOYS' ATELIER",
     titleAr: "تشكيلة الأولاد والفرسان الصغار",
-    descEn: "Heritage silhouettes tailored with ultra-soft hypoallergenic fabrics for young gentlemen.",
+    descEn: "Shop boys' kanduras online in the UAE at ELYNE LUXE, sizes 34 to 50 for roughly ages 7 to 15. Soft, breathable fabrics and a comfortable fit for Friday prayers, Eid, school events and family photos, with matching Father and Son styles available.",
     descAr: "تصاميم أصيلة ومريحة بأقمشة ناعمة تلائم بهجة المناسبات وأناقة فرسان الغد.",
     heroImage: "/images/boys-luxury-thobe.png"
   },
